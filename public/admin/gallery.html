@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="gallery" data-admin-title="Gallery Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card" aria-labelledby="gallery-upload-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="gallery-upload-heading" class="admin-card-title">Upload Authorized Festival Media</h2>
+            <p class="admin-card-sub">Supports local photo previews (JPEG, PNG, WEBP up to 5 MB), approved video links, and album organization. No stock or AI-generated festival photos.</p>
+          </div>
+          <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Create Gallery Album">+ Create Album</button>
+        </div>
+
+        <div id="gallery-upload-error" class="admin-danger-callout" hidden role="alert"></div>
+
+        <form id="admin-gallery-form" class="admin-form-grid" novalidate>
+          <div class="admin-field">
+            <label for="gallery-photo-input">Upload Photo (Local Preview)</label>
+            <input class="admin-input" id="gallery-photo-input" type="file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+          <div class="admin-field">
+            <label for="gallery-video-url">Or Approved Video Link (Optional)</label>
+            <input class="admin-input" id="gallery-video-url" type="url" placeholder="https://..." />
+          </div>
+          <div class="admin-field">
+            <label for="gallery-title">Media Title</label>
+            <input class="admin-input" id="gallery-title" type="text" placeholder="Enter authorized media title" />
+          </div>
+          <div class="admin-field">
+            <label for="gallery-category">Category &amp; Associated Programme</label>
+            <select class="admin-select" id="gallery-category">
+              <option value="music">Music</option>
+              <option value="dance">Dance</option>
+              <option value="drama">Drama</option>
+              <option value="fine-arts">Fine Arts</option>
+              <option value="literary">Literary</option>
+              <option value="other">Other Events</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="gallery-order">Display Order</label>
+            <input class="admin-input" id="gallery-order" type="number" min="1" value="1" />
+          </div>
+          <div class="admin-field">
+            <label for="gallery-desc">Description</label>
+            <input class="admin-input" id="gallery-desc" type="text" placeholder="Short media caption" />
+          </div>
+          <div class="admin-field admin-field--full">
+            <div class="admin-preview-box">
+              <img class="admin-preview-thumb" id="gallery-photo-preview" alt="Selected local gallery image preview" hidden />
+              <span class="field-hint" id="gallery-photo-meta">Select a local JPEG, PNG, or WEBP image (max 5 MB) to preview it before backend upload.</span>
+            </div>
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--primary btn--sm" type="submit">Validate &amp; Stage Upload</button>
+            <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Publish / Unpublish Selected Media">Publish / Unpublish</button>
+            <button class="btn btn--danger-outline btn--sm" type="button" data-admin-pending="Delete Selected Media">Delete Selected</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2 class="admin-card-title">Published &amp; Draft Gallery Items</h2>
+          <span class="admin-pill admin-pill--neutral">0 items</span>
+        </div>
+        <div class="admin-empty">
+          <h3 class="admin-empty-title">No gallery media uploaded yet</h3>
+          <p class="admin-empty-copy">Authorized festival photos, videos, and albums will appear here with bulk selection, ordering, and publish/unpublish controls after Supabase Storage integration.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schedule Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="schedule" data-admin-title="Schedule Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card" aria-labelledby="sched-form-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="sched-form-heading" class="admin-card-title">Add / Reschedule Programme Slot</h2>
+            <p class="admin-card-sub">Synchronizes official timings with the public website and personalized student schedules once connected.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-sched-publish-all">Publish Schedule</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-sched-unpublish-all">Unpublish</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-sched-export">Export Schedule CSV</button>
+          </div>
+        </div>
+
+        <div id="schedule-conflict-warning" class="admin-danger-callout" hidden role="alert"></div>
+
+        <form id="admin-schedule-form" class="admin-form-grid admin-form-grid--3" novalidate>
+          <input type="hidden" id="sched-edit-id" value="" />
+          <div class="admin-field">
+            <label for="sched-programme">Programme</label>
+            <select class="admin-select" id="sched-programme"><option value="">Select programme...</option></select>
+          </div>
+          <div class="admin-field">
+            <label for="sched-date">Official Date</label>
+            <input class="admin-input" id="sched-date" type="date" />
+          </div>
+          <div class="admin-field">
+            <label for="sched-venue">Venue</label>
+            <input class="admin-input" id="sched-venue" type="text" placeholder="Auditorium / Stage" />
+          </div>
+          <div class="admin-field">
+            <label for="sched-start">Start Time</label>
+            <input class="admin-input" id="sched-start" type="time" />
+          </div>
+          <div class="admin-field">
+            <label for="sched-end">End Time</label>
+            <input class="admin-input" id="sched-end" type="time" />
+          </div>
+          <div class="admin-field">
+            <label for="sched-status">Schedule Status</label>
+            <select class="admin-select" id="sched-status">
+              <option value="scheduled">Scheduled</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="rescheduled">Rescheduled</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="sched-pub">Slot Visibility</label>
+            <select class="admin-select" id="sched-pub">
+              <option value="true">Published (Public &amp; Student)</option>
+              <option value="false">Draft (Faculty Only)</option>
+            </select>
+          </div>
+          <div class="admin-field" style="grid-column: span 2;">
+            <label for="sched-reason">Reschedule / Cancellation Notice (Optional)</label>
+            <input class="admin-input" id="sched-reason" type="text" placeholder="Reason shown to registered students when rescheduled or cancelled..." />
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--primary btn--sm" type="submit" id="btn-sched-save">Add / Update Schedule</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-sched-reset">Clear / New</button>
+            <button class="btn btn--danger-outline btn--sm" type="button" id="btn-sched-delete">Delete Selected Slot</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card" aria-labelledby="sched-list-heading">
+        <div class="admin-card-head">
+          <h2 id="sched-list-heading" class="admin-card-title">Festival Timetable</h2>
+          <div class="admin-filters" style="flex:0 1 auto;">
+            <select class="admin-select" id="sched-filter-programme" aria-label="Filter by programme"><option value="all">All Programmes</option></select>
+            <input class="admin-input" id="sched-filter-date" type="date" aria-label="Filter by date" />
+            <input class="admin-input" id="sched-filter-venue" type="text" placeholder="Filter by venue..." aria-label="Filter by venue" />
+          </div>
+        </div>
+        <div class="admin-table-wrap" id="sched-table-wrap" hidden>
+          <table class="admin-table" aria-label="Festival timetable">
+            <thead>
+              <tr>
+                <th scope="col">Date &amp; Time (IST)</th>
+                <th scope="col">Programme</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Status</th>
+                <th scope="col">Visibility</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sched-table-body"></tbody>
+          </table>
+        </div>
+        <div class="admin-empty" id="sched-empty-state">
+          <h3 class="admin-empty-title">No official schedule entries yet</h3>
+          <p class="admin-empty-copy">Festival dates and programme timings are never fabricated. Add official slots once programmes are provisioned.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

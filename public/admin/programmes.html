@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programmes &amp; Categories — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="programmes" data-admin-title="Programmes & Categories" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card">
+        <div class="admin-tabs" role="tablist" data-tab-group="programmes">
+          <button class="admin-tab is-active" id="tab-btn-prog-list" type="button" role="tab" aria-selected="true" data-tab-target="tab-prog-list">All Programmes (0)</button>
+          <button class="admin-tab" id="tab-btn-prog-create" type="button" role="tab" aria-selected="false" data-tab-target="tab-prog-create">Add / Edit Programme</button>
+          <button class="admin-tab" id="tab-btn-prog-categories" type="button" role="tab" aria-selected="false" data-tab-target="tab-prog-categories">Category Management</button>
+        </div>
+
+        <!-- Tab 1: Programme Directory -->
+        <div id="tab-prog-list" class="admin-tab-panel" data-tab-panel="programmes">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <label class="sr-only" for="prog-search">Search programmes</label>
+              <input class="admin-input" id="prog-search" type="search" placeholder="Search programmes..." />
+              <select class="admin-select" id="prog-filter-category" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="music">Music</option>
+                <option value="dance">Dance</option>
+                <option value="drama">Drama</option>
+                <option value="fine-arts">Fine Arts</option>
+                <option value="literary">Literary</option>
+                <option value="other">Other Events</option>
+              </select>
+              <select class="admin-select" id="prog-filter-status" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="archived">Archived</option>
+                <option value="reg-open">Registration Open</option>
+                <option value="featured">Featured</option>
+              </select>
+            </div>
+            <div class="admin-actions-bar">
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-open-reg">Open Registration</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-close-reg">Close Registration</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-publish">Publish</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-unpublish">Unpublish</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-export">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap" id="prog-table-wrap" hidden>
+            <table class="admin-table" aria-label="Programmes directory">
+              <thead>
+                <tr>
+                  <th scope="col"><input type="checkbox" id="prog-select-all" aria-label="Select all programmes" /></th>
+                  <th scope="col">Programme</th>
+                  <th scope="col">Category &amp; Mode</th>
+                  <th scope="col">Capacity</th>
+                  <th scope="col">Registration</th>
+                  <th scope="col">Publication</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="prog-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="admin-empty" id="prog-empty-state">
+            <h3 class="admin-empty-title">No programmes created yet</h3>
+            <p class="admin-empty-copy">
+              Supports any administrator-created competition (including Short Film or newly approved categories) with dynamic thumbnails, eligibility, participant limits, featured toggles, and registration controls.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Add / Edit Programme Form -->
+        <div id="tab-prog-create" class="admin-tab-panel" data-tab-panel="programmes" hidden>
+          <form id="admin-programme-form" class="admin-form-grid" novalidate>
+            <div class="admin-field">
+              <label for="prog-name">Programme Name</label>
+              <input class="admin-input" id="prog-name" type="text" placeholder="e.g., Short Film, Classical Dance..." required />
+            </div>
+            <div class="admin-field">
+              <label for="prog-category">Category</label>
+              <select class="admin-select" id="prog-category">
+                <option value="music">Music</option>
+                <option value="dance">Dance</option>
+                <option value="drama">Drama</option>
+                <option value="fine-arts">Fine Arts</option>
+                <option value="literary">Literary</option>
+                <option value="other">Other Events</option>
+              </select>
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="prog-desc">Description</label>
+              <textarea class="admin-textarea" id="prog-desc" placeholder="Official programme description..."></textarea>
+            </div>
+            <div class="admin-field">
+              <label for="prog-participation-type">Participation Mode</label>
+              <select class="admin-select" id="prog-participation-type">
+                <option value="individual">Individual</option>
+                <option value="group">Group</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="prog-limit">Participant Limit</label>
+              <input class="admin-input" id="prog-limit" type="number" min="1" placeholder="Maximum entries" />
+            </div>
+            <input type="hidden" id="prog-edit-id" value="" />
+            <div class="admin-field">
+              <label for="prog-capacity-mode">Capacity Accounting Mode</label>
+              <select class="admin-select" id="prog-capacity-mode">
+                <option value="entries">Count Entries / Teams</option>
+                <option value="participants">Count Individual Participants</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="prog-reg-status">Registration Window Status</label>
+              <select class="admin-select" id="prog-reg-status">
+                <option value="closed">Closed</option>
+                <option value="open">Open (Published Only)</option>
+                <option value="paused">Paused</option>
+              </select>
+            </div>
+            <div id="prog-group-size-wrap" class="admin-form-grid admin-field--full" hidden>
+              <div class="admin-field">
+                <label for="prog-min-group">Minimum Group Size</label>
+                <input class="admin-input" id="prog-min-group" type="number" min="2" placeholder="Min members" />
+              </div>
+              <div class="admin-field">
+                <label for="prog-max-group">Maximum Group Size</label>
+                <input class="admin-input" id="prog-max-group" type="number" min="2" placeholder="Max members" />
+              </div>
+              <div class="admin-field">
+                <label for="prog-same-dept">Department Rule</label>
+                <select class="admin-select" id="prog-same-dept">
+                  <option value="false">Inter-Department Teams Permitted</option>
+                  <option value="true">Same Department Only (CHE / EE / ME)</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="prog-member-consent">Group Member Consent</label>
+                <select class="admin-select" id="prog-member-consent">
+                  <option value="false">Faculty Approval Governs Team</option>
+                  <option value="true">Require Teammate Confirmation</option>
+                </select>
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="prog-eligibility">Eligibility Criteria</label>
+              <input class="admin-input" id="prog-eligibility" type="text" placeholder="Department / semester eligibility rules" />
+            </div>
+            <div class="admin-field">
+              <label for="prog-venue">Venue</label>
+              <input class="admin-input" id="prog-venue" type="text" placeholder="Stage or auditorium venue" />
+            </div>
+            <div class="admin-field">
+              <label for="prog-reg-open">Registration Opening Date</label>
+              <input class="admin-input" id="prog-reg-open" type="datetime-local" />
+            </div>
+            <div class="admin-field">
+              <label for="prog-reg-deadline">Registration Deadline</label>
+              <input class="admin-input" id="prog-reg-deadline" type="datetime-local" />
+            </div>
+            <div class="admin-field">
+              <label for="prog-datetime">Programme Date &amp; Time</label>
+              <input class="admin-input" id="prog-datetime" type="datetime-local" />
+            </div>
+            <div class="admin-field">
+              <label for="prog-pub-status">Publication &amp; Featured Status</label>
+              <select class="admin-select" id="prog-pub-status">
+                <option value="draft">Draft (Hidden from Public)</option>
+                <option value="published">Published</option>
+                <option value="featured">Published &amp; Featured</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="prog-rules">Rules &amp; Guidelines</label>
+              <textarea class="admin-textarea" id="prog-rules" placeholder="Official time limits, judging criteria, and stage rules..."></textarea>
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="prog-thumbnail">Optional Programme Thumbnail (falls back to supplied category artwork)</label>
+              <input class="admin-input" id="prog-thumbnail" type="file" accept="image/jpeg,image/png,image/webp" />
+              <div class="admin-preview-box" style="margin-top:8px;">
+                <img class="admin-preview-thumb" id="prog-thumb-preview" src="../assets/category-art/music.webp" alt="Programme artwork preview" width="112" height="74" />
+                <span class="field-hint" id="prog-thumb-label">Using existing category artwork until a custom thumbnail is selected.</span>
+              </div>
+            </div>
+            <div class="admin-actions-bar admin-field--full">
+              <button class="btn btn--primary btn--sm" type="submit" id="btn-prog-save">Validate &amp; Save Programme</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-reset">Clear / New</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-prog-remove-thumb" hidden>Remove Thumbnail</button>
+              <button class="btn btn--danger-outline btn--sm" type="button" id="btn-prog-delete">Delete Programme</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Category Management (Section 13) -->
+        <div id="tab-prog-categories" class="admin-tab-panel" data-tab-panel="programmes" hidden>
+          <form id="admin-category-form" class="admin-form-grid" novalidate>
+            <input type="hidden" id="cat-edit-id" value="" />
+            <div class="admin-field">
+              <label for="cat-name">Category Name</label>
+              <input class="admin-input" id="cat-name" type="text" placeholder="Enter category name" required />
+            </div>
+            <div class="admin-field">
+              <label for="cat-art">Existing Category Artwork</label>
+              <select class="admin-select" id="cat-art">
+                <option value="music.webp">Music Artwork</option>
+                <option value="dance.webp">Dance Artwork</option>
+                <option value="drama.webp">Drama Artwork</option>
+                <option value="fine-arts.webp">Fine Arts Artwork</option>
+                <option value="literary.webp">Literary Artwork</option>
+                <option value="other.webp">Other Events Artwork</option>
+                <option value="default.svg">Generic SVG Fallback</option>
+              </select>
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="cat-desc">Category Description</label>
+              <input class="admin-input" id="cat-desc" type="text" placeholder="Optional description shown in category overview..." />
+            </div>
+            <div class="admin-field">
+              <label for="cat-order">Display Order</label>
+              <input class="admin-input" id="cat-order" type="number" min="1" value="1" />
+            </div>
+            <div class="admin-field">
+              <label for="cat-availability">Availability</label>
+              <select class="admin-select" id="cat-availability">
+                <option value="active">Active</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="admin-actions-bar admin-field--full">
+              <button class="btn btn--primary btn--sm" type="submit" id="btn-cat-save">Save Category</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-cat-reset">Clear / New</button>
+              <button class="btn btn--danger-outline btn--sm" type="button" id="btn-cat-delete">Delete Selected Category</button>
+            </div>
+          </form>
+
+          <div class="admin-table-wrap" id="cat-table-wrap" style="margin-top:16px;" hidden>
+            <table class="admin-table" aria-label="Programme categories">
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Programmes</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cat-table-body"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty" id="cat-empty-state" style="margin-top:16px;">
+            <h3 class="admin-empty-title">No programme categories loaded</h3>
+            <p class="admin-empty-copy">Official categories appear here once database migrations are applied.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

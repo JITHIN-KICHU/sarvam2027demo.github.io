@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SARVAM 2027 — Arts Festival | Government Polytechnic College, Ezhukone</title>
+    <meta
+      name="description"
+      content="Official arts festival portal for SARVAM 2027 at Government Polytechnic College, Ezhukone. View live department standings for CHE, EE, and ME, festival announcements, and programme categories."
+    />
+    <meta name="theme-color" content="#8D2948" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SARVAM 2027" />
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/branding/app-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/app-icon-180.png" />
+
+    <!-- Authorized Typography Only: Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Shared & Page Stylesheets -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/ai-assistant.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- =====================================================================
+         Site Header (Desktop Navigation + Compact Mobile Header)
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="SARVAM 2027 Home — Government Polytechnic College, Ezhukone">
+          <img
+            class="brand-mark"
+            src="assets/branding/app-icon.svg"
+            alt="SARVAM 2027 emblem"
+            width="42"
+            height="42"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Government Polytechnic College</span>
+            <span class="brand-location">Ezhukone</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-link nav-link--active" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="events.html">Events</a>
+          <a class="nav-link" href="live-score.html">Live Score</a>
+          <a class="nav-link" href="results.html">Results</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <div class="desktop-auth">
+          <a class="btn btn--outline" href="student/login.html">
+            Student Login
+          </a>
+          <a class="btn btn--primary" href="admin/login.html">
+            <svg
+              class="btn-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" />
+              <path d="m9 12 2 2 4-5" />
+            </svg>
+            <span>Admin</span>
+          </a>
+        </div>
+
+        <!-- Compact Mobile App Controls (< 960px) -->
+        <div class="mobile-header-actions">
+          <a
+            class="icon-btn"
+            href="announcements.html"
+            aria-label="Festival announcements and notifications"
+          >
+            <img src="assets/icons/bell.svg" alt="" width="21" height="21" />
+          </a>
+          <button
+            class="icon-btn"
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+          >
+            <img src="assets/icons/menu.svg" alt="" width="21" height="21" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Slide-Over Navigation Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Mobile menu"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <span class="drawer-title">SARVAM 2027</span>
+        <button
+          class="icon-btn"
+          id="mobile-drawer-close"
+          type="button"
+          aria-label="Close navigation menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Mobile drawer links">
+        <a class="drawer-link drawer-link--active" href="index.html" aria-current="page">
+          <span>Home</span>
+        </a>
+        <a class="drawer-link" href="events.html">
+          <span>Events</span>
+        </a>
+        <a class="drawer-link" href="live-score.html">
+          <span>Live Score</span>
+        </a>
+        <a class="drawer-link" href="results.html">
+          <span>Results</span>
+        </a>
+        <a class="drawer-link" href="gallery.html">
+          <span>Gallery</span>
+        </a>
+        <a class="drawer-link" href="about.html">
+          <span>About</span>
+        </a>
+        <a class="drawer-link" href="schedule.html">
+          <span>Event Schedule</span>
+        </a>
+        <a class="drawer-link" href="announcements.html">
+          <span>Announcements</span>
+        </a>
+      </nav>
+
+      <div class="drawer-divider"></div>
+
+      <div class="drawer-portals">
+        <a class="btn btn--outline" href="student/login.html">
+          Student Login
+        </a>
+        <a class="btn btn--primary" href="admin/login.html">
+          Admin Portal
+        </a>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         Main Content
+         ===================================================================== -->
+    <main id="main-content">
+      <div class="hero-stage-shell">
+        <!-- Subtle Left-Edge Dusty Rose Ambient Curve (Desktop Only) -->
+        <svg
+          class="corner-blush corner-blush--left"
+          viewBox="0 0 180 420"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M0,40 C78,108 112,226 42,356 C24,390 10,408 0,420 L0,40 Z"
+            fill="#F0E4E5"
+            fill-opacity="0.72"
+          />
+          <path
+            d="M0,96 C54,154 78,244 26,356 L0,392 Z"
+            fill="#D5B6BF"
+            fill-opacity="0.28"
+          />
+        </svg>
+
+        <!-- 1. Hero Section (Desktop & Mobile Tailored Layouts) -->
+        <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-layout">
+          <!-- Exclusive Homepage Artwork: Soft Pink Circle + Blended College Photo + Kathakali Ribbon Composite -->
+          <div class="hero-media" aria-hidden="true">
+            <span class="hero-pink-circle"></span>
+            <img
+              class="hero-college"
+              src="assets/hero/college-blended.png"
+              alt=""
+              width="1200"
+              height="786"
+              decoding="async"
+            />
+            <img
+              class="hero-kathakali"
+              src="assets/hero/kathakali-ribbons-composite.png"
+              alt=""
+              width="1024"
+              height="624"
+              fetchpriority="high"
+            />
+            <svg
+              class="hero-wave-bottom"
+              viewBox="0 0 1440 160"
+              preserveAspectRatio="none"
+              focusable="false"
+            >
+              <path
+                fill="#D5B6BF"
+                fill-opacity="0.45"
+                d="M0,122 C280,68 480,152 820,104 C1120,62 1290,94 1440,46 L1440,160 L0,160 Z"
+              />
+              <path
+                fill="#8D2948"
+                fill-opacity="0.88"
+                d="M0,136 C260,88 490,158 840,114 C1140,76 1310,106 1440,68 L1440,160 L0,160 Z"
+              />
+              <path
+                fill="#FCF8F5"
+                d="M0,148 C300,114 540,162 890,128 C1170,102 1330,126 1440,104 L1440,160 L0,160 Z"
+              />
+            </svg>
+          </div>
+
+          <!-- Editorial Typography & Actions -->
+          <div class="container hero-content-wrap">
+            <div class="hero-text-column">
+              <div class="hero-copy reveal">
+                <p class="hero-eyebrow">GPC Ezhukone</p>
+                <h1 class="hero-title" id="hero-title">SARVAM</h1>
+                <p class="hero-year">2027</p>
+                <p class="hero-subtitle-rule">Arts Festival</p>
+                <p class="hero-tagline">
+                  A celebration of talent, creativity and campus culture.
+                </p>
+              </div>
+
+              <div class="hero-actions reveal">
+                <div class="hero-meta-pills">
+                  <span class="meta-pill">
+                    <img src="assets/icons/calendar.svg" alt="" width="17" height="17" />
+                    <span id="festival-dates-label">Dates TBA</span>
+                  </span>
+                  <span class="meta-pill">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+                      <circle cx="12" cy="11" r="2.2" />
+                    </svg>
+                    <span id="festival-venue-label">GPC Ezhukone</span>
+                  </span>
+                </div>
+
+                <div class="hero-cta-row">
+                  <a class="btn btn--primary" href="events.html">
+                    <span>Explore Events</span>
+                    <svg
+                      class="btn-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14m-5-5 5 5-5 5" />
+                    </svg>
+                  </a>
+                  <a class="btn btn--outline" href="live-score.html">
+                    <img
+                      class="btn-icon"
+                      src="assets/icons/scores.svg"
+                      alt=""
+                      width="18"
+                      height="18"
+                    />
+                    <span>Live Score</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Live Department Scoreboard (Shared Desktop & Mobile Card) -->
+      <section class="scoreboard-section" id="live-score" aria-labelledby="scoreboard-heading">
+        <div class="container">
+          <div class="scoreboard-card reveal">
+            <div class="scoreboard-top">
+              <div class="scoreboard-brand">
+                <span class="scoreboard-icon-wrap" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="2" fill="currentColor" />
+                    <path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7" />
+                    <path d="M5.5 5.5a9.2 9.2 0 0 0 0 13m13-13a9.2 9.2 0 0 1 0 13" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="scoreboard-title" id="scoreboard-heading">Live Score</h2>
+                  <p class="scoreboard-subtitle">Overall House-wise Standings</p>
+                </div>
+              </div>
+
+              <div
+                class="scoreboard-departments"
+                id="scoreboard-departments"
+                role="list"
+                aria-label="Department standings for CHE, EE, and ME"
+              >
+                <!-- Populated by scoreboard.js with initial zero values -->
+                <div class="dept-item" role="listitem">
+                  <span class="dept-badge">CHE</span>
+                  <div class="dept-info">
+                    <div class="dept-name">Computer Hardware</div>
+                    <div class="dept-score">0</div>
+                  </div>
+                </div>
+                <div class="dept-item" role="listitem">
+                  <span class="dept-badge">EE</span>
+                  <div class="dept-info">
+                    <div class="dept-name">Electrical Engineering</div>
+                    <div class="dept-score">0</div>
+                  </div>
+                </div>
+                <div class="dept-item" role="listitem">
+                  <span class="dept-badge">ME</span>
+                  <div class="dept-info">
+                    <div class="dept-name">Mechanical Engineering</div>
+                    <div class="dept-score">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scoreboard-action">
+                <a class="btn btn--outline btn--sm" href="live-score.html">
+                  <span>View Details</span>
+                  <svg
+                    class="btn-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-5-5 5 5-5 5" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="scoreboard-status-bar">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Standings Ready</span>
+            </span>
+            <span id="scoreboard-status-note">
+              All departments start at 0 until official results are published.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Mobile Quick Actions Grid (< 960px App Experience) -->
+      <section class="mobile-quick-actions" aria-label="Quick actions">
+        <div class="container">
+          <div class="quick-actions-grid">
+            <a class="quick-tile" href="events.html">
+              <img src="assets/icons/calendar.svg" alt="" width="26" height="26" />
+              <span>Events</span>
+            </a>
+            <a class="quick-tile" href="results.html">
+              <img src="assets/icons/trophy.svg" alt="" width="26" height="26" />
+              <span>Results</span>
+            </a>
+            <button class="quick-tile" type="button" data-upcoming="certificates">
+              <img src="assets/icons/certificate.svg" alt="" width="26" height="26" />
+              <span>Certificates</span>
+            </button>
+            <button class="quick-tile" type="button" data-upcoming="profile">
+              <img src="assets/icons/profile.svg" alt="" width="26" height="26" />
+              <span>My Profile</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Festival Statistics Strip -->
+      <section class="stats-section" aria-label="Festival statistics">
+        <div class="container">
+          <div class="stats-strip">
+            <div class="stat-item">
+              <img class="stat-icon" src="assets/icons/trophy.svg" alt="" width="34" height="34" />
+              <div>
+                <p class="stat-value" id="stat-events-count">0</p>
+                <p class="stat-label">Published Events</p>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <img class="stat-icon" src="assets/icons/users.svg" alt="" width="34" height="34" />
+              <div>
+                <p class="stat-value" id="stat-participants-count">0</p>
+                <p class="stat-label">Participants</p>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <img class="stat-icon" src="assets/icons/scores.svg" alt="" width="34" height="34" />
+              <div>
+                <p class="stat-value">Live</p>
+                <p class="stat-label" id="stat-departments-label">Scoring</p>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <img
+                class="stat-icon"
+                src="assets/icons/certificate.svg"
+                alt=""
+                width="34"
+                height="34"
+              />
+              <div>
+                <p class="stat-value">Results &amp;</p>
+                <p class="stat-label">Certificates</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+        <!-- Supplied Decorative Burgundy Corner Waves (Desktop Only) -->
+        <img
+          class="corner-wave corner-wave--left"
+          src="assets/decorations/corner-left.png"
+          alt=""
+          width="308"
+          height="134"
+          aria-hidden="true"
+          decoding="async"
+        />
+        <img
+          class="corner-wave corner-wave--right"
+          src="assets/decorations/corner-right.png"
+          alt=""
+          width="269"
+          height="165"
+          aria-hidden="true"
+          decoding="async"
+        />
+      </div>
+
+      <!-- 5. Official Announcements & Schedule Access -->
+      <section class="home-section" aria-labelledby="updates-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Official Festival Desk</span>
+              <h2 class="section-title" id="updates-heading">Announcements &amp; Schedule</h2>
+            </div>
+          </div>
+
+          <div class="updates-grid">
+            <div class="card">
+              <h3 class="footer-heading">Published Announcements</h3>
+              <div id="announcements-container" aria-live="polite">
+                <div class="empty-state">
+                  <p class="empty-state-title">No announcements published yet</p>
+                  <p class="empty-state-copy">
+                    Official festival circulars, registration notices, and stage updates from
+                    Government Polytechnic College, Ezhukone will appear here once published by
+                    faculty.
+                  </p>
+                  <a class="btn btn--soft btn--sm" href="announcements.html">
+                    View Announcements
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="footer-heading">Festival Schedule &amp; Results</h3>
+              <div class="empty-state">
+                <p class="empty-state-title">Schedule not yet published</p>
+                <p class="empty-state-copy">
+                  Official festival dates, venue assignments, and published competition results will
+                  appear here after faculty approval.
+                </p>
+                <div class="hero-cta-row">
+                  <a class="btn btn--soft btn--sm" href="schedule.html">View Schedule</a>
+                  <a class="btn btn--outline btn--sm" href="results.html">Official Results</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Programme Categories Discovery -->
+      <section class="home-section" aria-labelledby="categories-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Programme Discovery</span>
+              <h2 class="section-title" id="categories-heading">Arts Categories</h2>
+            </div>
+            <a class="btn btn--outline btn--sm" href="events.html">
+              Browse All Events
+            </a>
+          </div>
+
+          <div class="categories-grid" id="categories-grid">
+            <!-- Populated cleanly by home.js using supplied category-art WebP assets -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Participating Departments -->
+      <section class="home-section" aria-labelledby="departments-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Government Polytechnic College, Ezhukone</span>
+              <h2 class="section-title" id="departments-heading">Participating Departments</h2>
+            </div>
+          </div>
+
+          <div class="departments-grid">
+            <article class="department-card">
+              <span class="department-code" aria-hidden="true">CHE</span>
+              <div>
+                <h3 class="department-title">Computer Hardware Engineering</h3>
+                <p class="department-meta">Official Participating Department</p>
+              </div>
+            </article>
+
+            <article class="department-card">
+              <span class="department-code" aria-hidden="true">EE</span>
+              <div>
+                <h3 class="department-title">Electrical Engineering</h3>
+                <p class="department-meta">Official Participating Department</p>
+              </div>
+            </article>
+
+            <article class="department-card">
+              <span class="department-code" aria-hidden="true">ME</span>
+              <div>
+                <h3 class="department-title">Mechanical Engineering</h3>
+                <p class="department-meta">Official Participating Department</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         Site Footer
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <img
+              class="footer-logo"
+              src="assets/branding/logo.svg"
+              alt="SARVAM Arts Festival 2027"
+              width="170"
+              height="45"
+              loading="lazy"
+            />
+            <p class="footer-desc">
+              Official arts festival portal of Government Polytechnic College, Ezhukone, bringing
+              together Computer Hardware Engineering, Electrical Engineering, and Mechanical
+              Engineering.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Festival</h2>
+            <ul class="footer-list">
+              <li><a class="footer-link" href="index.html">Home</a></li>
+              <li><a class="footer-link" href="events.html">Events</a></li>
+              <li><a class="footer-link" href="live-score.html">Live Scoreboard</a></li>
+              <li><a class="footer-link" href="results.html">Results</a></li>
+              <li><a class="footer-link" href="gallery.html">Gallery</a></li>
+              <li><a class="footer-link" href="about.html">About</a></li>
+              <li><a class="footer-link" href="schedule.html">Schedule</a></li>
+              <li><a class="footer-link" href="announcements.html">Announcements</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Portals</h2>
+            <ul class="footer-list">
+              <li>
+                <a class="footer-link" href="student/login.html">
+                  Student Portal
+                </a>
+              </li>
+              <li>
+                <a class="footer-link" href="#certificates" data-upcoming="certificates">
+                  Certificate Wallet
+                </a>
+              </li>
+              <li>
+                <a class="footer-link" href="admin/login.html">
+                  Faculty Admin Dashboard
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2027 SARVAM Arts Festival — Government Polytechnic College, Ezhukone.</p>
+          <p>Government Polytechnic College, Ezhukone</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         Fixed Mobile Bottom Navigation (< 960px)
+         ===================================================================== -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <a class="bottom-nav-item bottom-nav-item--active" href="index.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z" />
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <a class="bottom-nav-item" href="events.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M7 3v5m10-5v5M3 10h18" />
+        </svg>
+        <span>Events</span>
+      </a>
+
+      <a class="bottom-nav-item" href="live-score.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21h18M6 18v-5h3v5m3 0V8h3v10m3 0V3h3v15" />
+        </svg>
+        <span>Live Score</span>
+      </a>
+
+      <a class="bottom-nav-item" href="results.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5m-4 1v6m-5 1h10" />
+        </svg>
+        <span>Results</span>
+      </a>
+
+      <button class="bottom-nav-item" type="button" data-upcoming="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21v-2a8 8 0 0 1 16 0v2z" />
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         Accessible Status Modal (Honest Phase 01 Unavailable / Notifications)
+         ===================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="status-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="status-modal-title"
+      aria-describedby="status-modal-body"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow" id="status-modal-eyebrow">Notice</span>
+            <h2 class="modal-title" id="status-modal-title">Unavailable</h2>
+          </div>
+          <button
+            class="icon-btn"
+            id="status-modal-close"
+            type="button"
+            aria-label="Close dialog"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <p class="modal-body" id="status-modal-body"></p>
+        <div class="modal-actions">
+          <button class="btn btn--primary btn--sm" id="status-modal-dismiss" type="button">
+            Understood
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>

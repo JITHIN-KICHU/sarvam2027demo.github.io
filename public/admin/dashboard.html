@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Quick Actions -->
+      <section class="admin-card" aria-labelledby="quick-actions-title">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="quick-actions-title" class="admin-card-title">Quick Administrative Actions</h2>
+            <p class="admin-card-sub">Direct shortcuts to primary SARVAM 2027 festival operations.</p>
+          </div>
+        </div>
+        <div class="admin-quick-grid">
+          <a class="admin-quick-btn" href="students.html#csv-import">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></svg>
+            <span>Import Students</span>
+          </a>
+          <a class="admin-quick-btn" href="programmes.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M12 10v6M9 13h6" /></svg>
+            <span>Add Programme</span>
+          </a>
+          <a class="admin-quick-btn" href="registrations.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+            <span>Manage Registrations</span>
+          </a>
+          <a class="admin-quick-btn" href="results.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /></svg>
+            <span>Publish Results</span>
+          </a>
+          <a class="admin-quick-btn" href="certificates.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7 21l5-2.5L17 21l-2-7.5" /></svg>
+            <span>Generate Certificates</span>
+          </a>
+          <a class="admin-quick-btn" href="announcements.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 5v-6h2l7 3V6l-7 3H4a1 1 0 0 0-1 1Z" /></svg>
+            <span>Publish Announcement</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Operational Counters (all zero / unavailable until Supabase connected) -->
+      <section class="admin-kpi-grid" aria-label="Festival operational counters">
+        <article class="admin-kpi"><span class="admin-kpi-label">Total Students</span><strong class="admin-kpi-value" id="kpi-total-students">0</strong><span class="admin-kpi-note">Awaiting Supabase provisioning</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Active Student Accounts</span><strong class="admin-kpi-value" id="kpi-active-students">0</strong><span class="admin-kpi-note">Verified &amp; activated accounts</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Total Programmes</span><strong class="admin-kpi-value" id="kpi-total-programmes">0</strong><span class="admin-kpi-note">Published &amp; draft programmes</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Total Unique Participants</span><strong class="admin-kpi-value" id="kpi-unique-participants">0</strong><span class="admin-kpi-note">Distinct approved students</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Total Registrations</span><strong class="admin-kpi-value" id="kpi-total-registrations">0</strong><span class="admin-kpi-note">Individual &amp; group entries</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Pending Registrations</span><strong class="admin-kpi-value" id="kpi-pending-registrations">0</strong><span class="admin-kpi-note">Awaiting faculty approval</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Published Results</span><strong class="admin-kpi-value" id="kpi-published-results">0</strong><span class="admin-kpi-note">Official published competitions</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Certificates Issued</span><strong class="admin-kpi-value" id="kpi-certificates-issued">0</strong><span class="admin-kpi-note">Approved &amp; published PDFs</span></article>
+      </section>
+
+      <!-- Department Standings + System Alerts -->
+      <div class="admin-grid-2">
+        <section class="admin-card" aria-labelledby="dept-standings-title">
+          <div class="admin-card-head">
+            <div>
+              <h2 id="dept-standings-title" class="admin-card-title">Department Standings</h2>
+              <p class="admin-card-sub">Three official departments (CHE, EE, ME). Derived strictly from published results.</p>
+            </div>
+            <a class="btn btn--outline btn--sm" href="results.html">Live Score View</a>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th scope="col">Code</th><th scope="col">Department</th><th scope="col">Points</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody id="admin-dept-standings-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card" aria-labelledby="system-alerts-title">
+          <div class="admin-card-head">
+            <div>
+              <h2 id="system-alerts-title" class="admin-card-title">Important System Alerts</h2>
+              <p class="admin-card-sub">Backend &amp; service connectivity overview.</p>
+            </div>
+            <a class="btn btn--outline btn--sm" href="system-status.html">System Status</a>
+          </div>
+          <div class="admin-empty">
+            <h3 class="admin-empty-title">Backend Services Not Connected</h3>
+            <p class="admin-empty-copy">
+              Supabase database, authentication, storage, Brevo email queue, and Gemini assistant services are pending integration. No fictional system health indicators are displayed.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Upcoming Programmes + Recent Administrative Activity -->
+      <div class="admin-grid-2">
+        <section class="admin-card" aria-labelledby="upcoming-prog-title">
+          <div class="admin-card-head">
+            <h2 id="upcoming-prog-title" class="admin-card-title">Upcoming Programmes</h2>
+            <a class="btn btn--outline btn--sm" href="schedule.html">Manage Schedule</a>
+          </div>
+          <div class="admin-empty">
+            <h3 class="admin-empty-title">No scheduled programmes yet</h3>
+            <p class="admin-empty-copy">Published festival programmes with official dates, times, and venues will appear here once created and scheduled by faculty.</p>
+          </div>
+        </section>
+
+        <section class="admin-card" aria-labelledby="recent-activity-title">
+          <div class="admin-card-head">
+            <h2 id="recent-activity-title" class="admin-card-title">Recent Administrative Activity</h2>
+            <a class="btn btn--outline btn--sm" href="audit-logs.html">Audit Logs</a>
+          </div>
+          <div class="admin-empty">
+            <h3 class="admin-empty-title">No recorded audit activity</h3>
+            <p class="admin-empty-copy">Student imports, deletions, programme updates, result publications, and score corrections will be logged here automatically after backend integration.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="../js/pages/admin-dashboard.js"></script>
+  </body>
+</html>

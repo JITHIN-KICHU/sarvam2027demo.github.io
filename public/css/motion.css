@@ -1,0 +1,335 @@
+/* ==========================================================================
+   SARVAM 2027 — Global Premium Animation & Motion System (Phase 06)
+   Pure CSS transitions, keyframes, transforms, and opacity only.
+   No bounce, no elastic overshoot, no parallax, no continuous waving/pulsing.
+   Progressive enhancement: all content remains visible if JavaScript fails.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shared Keyframes (Transform & Opacity Only — GPU Composited)
+   -------------------------------------------------------------------------- */
+@keyframes sarvamFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance-md), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sarvamFadeUpSm {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance-sm), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sarvamFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sarvamArtReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sarvamMsgAppear {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Coordinated Homepage Hero Entrance Sequence (Section 5)
+   Preserves exact artwork, college blending, and Kathakali ribbon composite.
+   -------------------------------------------------------------------------- */
+.hero-copy.reveal,
+.hero-actions.reveal {
+  animation: none;
+}
+
+.hero-eyebrow {
+  animation: sarvamFadeUpSm var(--duration-reveal) var(--ease-entrance) 20ms both;
+}
+
+.hero-title {
+  animation: sarvamFadeUp var(--duration-slow) var(--ease-entrance) 70ms both;
+}
+
+.hero-year {
+  animation: sarvamFadeUp var(--duration-slow) var(--ease-entrance) 120ms both;
+}
+
+.hero-subtitle-rule {
+  animation: sarvamFadeUpSm var(--duration-reveal) var(--ease-entrance) 170ms both;
+}
+
+.hero-tagline {
+  animation: sarvamFadeUpSm var(--duration-reveal) var(--ease-entrance) 220ms both;
+}
+
+.hero-meta-pills {
+  animation: sarvamFadeUpSm var(--duration-reveal) var(--ease-entrance) 270ms both;
+}
+
+.hero-cta-row {
+  animation: sarvamFadeUpSm var(--duration-reveal) var(--ease-entrance) 320ms both;
+}
+
+/* College background: subtle opacity-only reveal (preserves exact masking/blend) */
+.hero-college {
+  animation: sarvamFadeIn 640ms var(--ease-entrance) 90ms both;
+}
+
+/* Kathakali + Burgundy Ribbons composite: animated as ONE cohesive element */
+.hero-kathakali {
+  animation: sarvamArtReveal 620ms var(--ease-entrance) 130ms both;
+}
+
+.hero-pink-circle,
+.corner-wave,
+.corner-blush {
+  animation: sarvamFadeIn 540ms var(--ease-entrance) 140ms both;
+}
+
+/* Floating Live Scoreboard entrance right below hero */
+.scoreboard-card {
+  animation: sarvamFadeUp var(--duration-slow) var(--ease-entrance) 360ms both;
+}
+
+/* --------------------------------------------------------------------------
+   3. Public Inner Pages & Student Portal Banner Entrances (Sections 6 & 12)
+   -------------------------------------------------------------------------- */
+.page-banner-copy,
+.portal-banner-inner > div:first-child {
+  animation: sarvamFadeUpSm var(--duration-reveal) var(--ease-entrance) 30ms both;
+}
+
+.page-banner-art,
+.portal-banner-art {
+  animation: sarvamArtReveal var(--duration-slow) var(--ease-entrance) 100ms both;
+}
+
+/* Skip long repeat entrances on browser back/forward navigation */
+body.motion-repeat .hero-eyebrow,
+body.motion-repeat .hero-title,
+body.motion-repeat .hero-year,
+body.motion-repeat .hero-subtitle-rule,
+body.motion-repeat .hero-tagline,
+body.motion-repeat .hero-meta-pills,
+body.motion-repeat .hero-cta-row,
+body.motion-repeat .hero-college,
+body.motion-repeat .hero-kathakali,
+body.motion-repeat .scoreboard-card,
+body.motion-repeat .page-banner-copy,
+body.motion-repeat .page-banner-art,
+body.motion-repeat .portal-banner-inner > div:first-child,
+body.motion-repeat .portal-banner-art {
+  animation-duration: 180ms;
+  animation-delay: 0ms;
+}
+
+/* --------------------------------------------------------------------------
+   4. Progressive-Enhancement Scroll Reveal System (Section 7)
+   Visible by default without JS; activated only when html.js-motion is set.
+   -------------------------------------------------------------------------- */
+html.js-motion [data-motion='reveal'] {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-distance-md), 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-entrance) var(--motion-delay, 0ms),
+    transform var(--duration-reveal) var(--ease-entrance) var(--motion-delay, 0ms);
+}
+
+html.js-motion [data-motion='reveal'].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   5. Tabular Numerals & Score Progress Bar Motion (Sections 8 & 9)
+   Prevents layout shift during future live score & statistics updates.
+   -------------------------------------------------------------------------- */
+.dept-score,
+.podium-score,
+.stat-value,
+.stat-tile-value,
+.admin-kpi-value,
+.csv-stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.score-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-blush);
+  overflow: hidden;
+}
+
+.score-progress-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 420ms var(--ease-entrance);
+}
+
+/* --------------------------------------------------------------------------
+   6. Restrained Interactive Control, Modal & AI Assistant Polish
+      (Sections 10, 11, 13, 14, 15)
+   -------------------------------------------------------------------------- */
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.category-card,
+.podium-card,
+.stat-tile,
+.quick-action-card {
+  transition:
+    transform var(--duration-fast) var(--ease-interactive),
+    box-shadow var(--duration-fast) var(--ease-interactive),
+    background-color var(--duration-fast) var(--ease-interactive);
+}
+
+.category-card:hover,
+.podium-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Consistent Modal Scale + Opacity Polish (Section 15) */
+.modal-backdrop {
+  transition:
+    opacity var(--duration-modal) var(--ease-entrance),
+    visibility var(--duration-modal) var(--ease-entrance);
+}
+
+.modal-dialog {
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  transition: transform var(--duration-modal) var(--ease-entrance);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Alert & Validation Notice Gentle Reveal */
+.auth-alert,
+.admin-danger-callout {
+  animation: sarvamMsgAppear 220ms var(--ease-entrance) both;
+}
+
+/* AI Assistant Smooth Appearance, Panel Expansion & Message Entry (Section 13) */
+.ai-fab {
+  animation: sarvamFadeUpSm 300ms var(--ease-entrance) 180ms backwards;
+}
+
+.ai-panel {
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transform-origin: bottom right;
+  transition:
+    opacity var(--duration-chat) var(--ease-entrance),
+    transform var(--duration-chat) var(--ease-entrance),
+    visibility var(--duration-chat) var(--ease-entrance);
+}
+
+.ai-panel.is-open {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ai-msg,
+.ai-error-card,
+.ai-loading-row {
+  animation: sarvamMsgAppear 240ms var(--ease-entrance) both;
+}
+
+/* Mobile Bottom Nav Active Transition & Shorter Mobile Motion (Section 11) */
+@media (max-width: 959px) {
+  :root {
+    --motion-distance-sm: 6px;
+    --motion-distance-md: 10px;
+    --duration-reveal: 340ms;
+    --duration-slow: 420ms;
+  }
+
+  .ai-panel {
+    transform: translate3d(0, 24px, 0);
+    transform-origin: bottom center;
+  }
+
+  .ai-panel.is-open {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Complete Accessibility Reduced-Motion Support (Section 20)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion [data-motion='reveal'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-eyebrow,
+  .hero-title,
+  .hero-year,
+  .hero-subtitle-rule,
+  .hero-tagline,
+  .hero-meta-pills,
+  .hero-cta-row,
+  .hero-college,
+  .hero-kathakali,
+  .hero-pink-circle,
+  .corner-wave,
+  .corner-blush,
+  .scoreboard-card,
+  .page-banner-copy,
+  .page-banner-art,
+  .portal-banner-inner > div:first-child,
+  .portal-banner-art,
+  .ai-fab,
+  .ai-msg,
+  .ai-error-card,
+  .ai-loading-row,
+  .auth-alert,
+  .admin-danger-callout {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .score-progress-bar,
+  .modal-backdrop,
+  .modal-dialog,
+  .ai-panel,
+  .mobile-drawer {
+    transition: none !important;
+  }
+}

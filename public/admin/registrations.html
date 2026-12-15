@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="registrations" data-admin-title="Registration Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Programme Registrations</h2>
+            <p class="admin-card-sub">Review individual and group registrations, validate team members, and approve or reject entries.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-reg-bulk-approve">Bulk Approve</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-reg-export-approved">Export Approved Participants</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-reg-export-groups">Export Group Members</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" id="reg-status-tabs">
+          <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-reg-status="all">All (0)</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-reg-status="pending">Pending Approvals (0)</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-reg-status="approved">Approved (0)</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-reg-status="rejected">Rejected (0)</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-reg-status="cancelled">Cancelled (0)</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input class="admin-input" id="reg-search" type="search" placeholder="Search by student PRN or name..." aria-label="Search student" />
+            <select class="admin-select" id="reg-filter-programme" aria-label="Filter by programme"><option value="all">All Programmes</option></select>
+            <select class="admin-select" id="reg-filter-dept" aria-label="Filter by department">
+              <option value="all">All Departments</option>
+              <option value="CHE">CHE</option>
+              <option value="EE">EE</option>
+              <option value="ME">ME</option>
+            </select>
+            <select class="admin-select" id="reg-filter-mode" aria-label="Filter by entry mode">
+              <option value="all">Individual &amp; Group</option>
+              <option value="individual">Individual</option>
+              <option value="group">Group</option>
+            </select>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--outline btn--sm" type="button" id="btn-reg-approve-selected">Approve</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-reg-reject-selected">Reject</button>
+            <button class="btn btn--danger-outline btn--sm" type="button" id="btn-reg-cancel-selected">Cancel</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" aria-label="Registrations table">
+            <thead>
+              <tr>
+                <th scope="col"><input type="checkbox" id="reg-select-all" aria-label="Select all registrations" /></th>
+                <th scope="col">Student / Team Lead</th>
+                <th scope="col">Department</th>
+                <th scope="col">Programme</th>
+                <th scope="col">Entry Type &amp; Group Members</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reg-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-empty" id="reg-empty-state" style="margin-top:14px;">
+          <h3 class="admin-empty-title">No programme registrations yet</h3>
+          <p class="admin-empty-copy">
+            Student individual and group entries (with member PRN validation, duplicate prevention, and participant-limit enforcement) will appear here once backend registration opens.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

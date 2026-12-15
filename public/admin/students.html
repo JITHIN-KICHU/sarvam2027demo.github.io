@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Primary Student Management Card -->
+      <section class="admin-card" aria-labelledby="students-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="students-heading" class="admin-card-title">Student Directory &amp; Provisioning</h2>
+            <p class="admin-card-sub">Manage faculty-provisioned student accounts across CHE, EE, and ME departments.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--primary btn--sm" id="btn-add-student" type="button">+ Add Student</button>
+            <a class="btn btn--outline btn--sm" href="#csv-import">Import CSV</a>
+            <button class="btn btn--soft btn--sm" id="btn-download-csv-template" type="button">Download CSV Template</button>
+            <button class="btn btn--outline btn--sm" id="btn-export-students" type="button">Export Students</button>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <label class="sr-only" for="student-search">Search by PRN or student name</label>
+            <input class="admin-input" id="student-search" type="search" placeholder="Search by PRN or name..." style="min-width:220px;" />
+
+            <label class="sr-only" for="student-filter-dept">Department filter</label>
+            <select class="admin-select" id="student-filter-dept">
+              <option value="all">All Departments (CHE, EE, ME)</option>
+              <option value="CHE">CHE — Computer Hardware Engineering</option>
+              <option value="EE">EE — Electrical Engineering</option>
+              <option value="ME">ME — Mechanical Engineering</option>
+            </select>
+
+            <label class="sr-only" for="student-filter-sem">Semester filter</label>
+            <select class="admin-select" id="student-filter-sem">
+              <option value="all">All Semesters</option>
+              <option value="S1">S1</option>
+              <option value="S2">S2</option>
+              <option value="S3">S3</option>
+              <option value="S4">S4</option>
+              <option value="S5">S5</option>
+              <option value="S6">S6</option>
+            </select>
+
+            <label class="sr-only" for="student-filter-status">Account status filter</label>
+            <select class="admin-select" id="student-filter-status">
+              <option value="all">All Account Statuses</option>
+              <option value="active">Active</option>
+              <option value="deactivated">Deactivated</option>
+              <option value="pending">Pending Activation</option>
+            </select>
+
+            <label class="sr-only" for="student-filter-activation">Activation status filter</label>
+            <select class="admin-select" id="student-filter-activation">
+              <option value="all">All Activation States</option>
+              <option value="unverified">Unverified</option>
+              <option value="otp_pending">OTP Pending</option>
+              <option value="otp_verified">OTP Verified</option>
+              <option value="activated">Activated</option>
+            </select>
+          </div>
+          <span class="admin-pill admin-pill--neutral" id="students-count-badge">0 students</span>
+        </div>
+
+        <!-- Individual & Bulk Student Operations (All 12 Mandatory Controls) -->
+        <div class="admin-bulk-bar" aria-label="Student record and bulk operations">
+          <div>
+            <strong id="students-selected-count">0</strong> selected
+            <span class="field-hint" style="margin-left:8px;">Deactivation suspends sign-in reversibly; Delete permanently removes the account.</span>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--outline btn--sm" id="btn-view-student-preview" type="button">View Student</button>
+            <button class="btn btn--outline btn--sm" id="btn-edit-student-preview" type="button">Edit Student</button>
+            <button class="btn btn--outline btn--sm" id="btn-deactivate-student" type="button">Deactivate Student</button>
+            <button class="btn btn--outline btn--sm" id="btn-reactivate-student" type="button">Reactivate Student</button>
+            <button class="btn btn--outline btn--sm" id="btn-initiate-recovery" type="button">Initiate Recovery</button>
+            <button class="btn btn--outline btn--sm" id="btn-bulk-deactivate" type="button">Bulk Deactivate</button>
+            <button class="btn btn--outline btn--sm" id="btn-bulk-reactivate" type="button">Bulk Reactivate</button>
+            <button class="btn btn--outline btn--sm" id="btn-export-selected" type="button">Export Selected</button>
+            <button class="btn btn--danger-outline btn--sm" id="btn-single-delete-dialog" type="button">Delete Student</button>
+            <button class="btn btn--danger btn--sm" id="btn-bulk-delete-dialog" type="button">Bulk Delete</button>
+          </div>
+        </div>
+
+        <!-- Student Table (Exact 9 required columns) -->
+        <div class="admin-table-wrap">
+          <table class="admin-table" aria-label="Student directory">
+            <thead>
+              <tr>
+                <th scope="col"><input id="students-select-all" type="checkbox" aria-label="Select all visible students" /></th>
+                <th scope="col">PRN</th>
+                <th scope="col">Student Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Semester</th>
+                <th scope="col">Registered Email</th>
+                <th scope="col">Account Status</th>
+                <th scope="col">Activation Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="students-empty-state" style="margin-top:14px;">
+          <div class="admin-empty">
+            <h3 class="admin-empty-title">No student records provisioned yet</h3>
+            <p class="admin-empty-copy" id="students-empty-copy">
+              No student records found. Use <strong>Add Student</strong> or the <strong>Bulk CSV Import</strong> workflow below. Select a row's checkbox, then use View, Edit, Deactivate, Reactivate, Initiate Recovery, or Delete.
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-pagination" aria-label="Table pagination">
+          <span id="students-page-info">Showing 0 of 0 students (Page 1 of 1)</span>
+          <div class="admin-actions-bar">
+            <button class="btn btn--outline btn--sm" id="btn-students-prev" type="button" disabled>Previous</button>
+            <button class="btn btn--outline btn--sm" id="btn-students-next" type="button" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRITICAL: Bulk CSV Import Workflow (~600 student records) -->
+      <section class="admin-card" id="csv-import" aria-labelledby="csv-import-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="csv-import-heading" class="admin-card-title">Bulk Student CSV Import</h2>
+            <p class="admin-card-sub">
+              Client-side preview plus independent server-side re-validation for up to 1,000 student rows (~600 students in one upload). Parsed data stays in browser memory only; no accounts are created until you confirm the import.
+            </p>
+          </div>
+          <button class="btn btn--soft btn--sm" id="btn-download-csv-template-2" type="button">Download Blank CSV Template</button>
+        </div>
+
+        <div class="admin-info-box" style="margin-bottom:14px;padding:12px 16px;border-radius:14px;background:var(--color-porcelain);border:1px solid var(--color-border-soft);font-size:0.82rem;color:var(--color-text-muted);">
+          <strong style="color:var(--color-deep);">Required CSV Headings (any column order supported):</strong>
+          <code>prn,full_name,department,semester,email</code>
+          — Supports UTF-8 (with or without BOM), quoted fields containing commas, leading-zero PRNs, CRLF/LF line endings, and trailing blank lines. Approved departments: <code>CHE</code>, <code>EE</code>, <code>ME</code>. Valid semesters: <code>S1</code>–<code>S6</code> (or <code>1</code>–<code>6</code>).
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div class="csv-dropzone" id="csv-dropzone">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8D2948" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+          </svg>
+          <p style="font-weight:600;color:var(--color-deep);">Drag and drop a UTF-8 student CSV file here</p>
+          <p class="field-hint">Maximum file size: 5 MB • Up to 1,000 rows per upload</p>
+          <input id="csv-file-input" type="file" accept=".csv,text/csv" class="sr-only" />
+          <button class="btn btn--primary btn--sm" id="btn-csv-browse" type="button">Browse CSV File</button>
+        </div>
+
+        <!-- Selected File Metadata -->
+        <div class="csv-file-meta" id="csv-file-meta" hidden>
+          <div>
+            <strong id="csv-filename"></strong>
+            <span id="csv-filesize" style="margin-left:10px;color:var(--color-text-muted);"></span>
+          </div>
+          <button class="btn btn--outline btn--sm" id="btn-csv-remove" type="button">Remove File</button>
+        </div>
+
+        <!-- Fatal CSV Error Slot -->
+        <div id="csv-fatal-error" class="admin-danger-callout" style="margin-top:14px;" hidden role="alert"></div>
+
+        <!-- Genuine Client-Side Validation Summary -->
+        <div id="csv-results-panel" hidden>
+          <!-- Explicit 3-Stage Distinction: Parse vs Validate vs Database Provisioning -->
+          <div class="admin-actions-bar" id="csv-stage-strip" aria-label="CSV pipeline stages" style="margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--color-porcelain);border:1px solid var(--color-border-soft);justify-content:space-between;">
+            <span class="admin-pill admin-pill--ok" id="csv-stage-parsed">1. CSV Parse: Parsed</span>
+            <span class="admin-pill admin-pill--neutral" id="csv-stage-validated">2. CSV Validation: Checking</span>
+            <span class="admin-pill admin-pill--neutral" id="csv-stage-provisioned">3. Database Provisioning: Not started</span>
+          </div>
+
+          <div class="csv-summary-grid" aria-label="CSV validation summary">
+            <div class="csv-stat"><p class="csv-stat-label">Total Rows</p><p class="csv-stat-num" id="csv-stat-total">0</p></div>
+            <div class="csv-stat"><p class="csv-stat-label">Valid Rows</p><p class="csv-stat-num" id="csv-stat-valid">0</p></div>
+            <div class="csv-stat"><p class="csv-stat-label">Invalid Rows</p><p class="csv-stat-num" id="csv-stat-invalid">0</p></div>
+            <div class="csv-stat"><p class="csv-stat-label">Duplicate PRNs</p><p class="csv-stat-num" id="csv-stat-dup-prn">0</p></div>
+            <div class="csv-stat"><p class="csv-stat-label">Duplicate Emails</p><p class="csv-stat-num" id="csv-stat-dup-email">0</p></div>
+          </div>
+
+          <!-- Import Progress Component -->
+          <div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--color-porcelain);border:1px solid var(--color-border-soft);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.82rem;">
+              <strong id="csv-progress-label" style="color:var(--color-deep);">Preview ready — no accounts created yet</strong>
+              <span id="csv-progress-pct">0% provisioned</span>
+            </div>
+            <div class="csv-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="csv-progress-bar">
+              <div class="csv-progress-fill" id="csv-progress-fill"></div>
+            </div>
+            <p class="field-hint" style="margin-top:6px;">
+              Previewing does not create accounts. After confirmation the server provisions accounts in bounded batches (pending activation; no emails are sent during import). Progress below reflects real backend counters.
+            </p>
+          </div>
+
+          <!-- Confirm / Cancel / Retry Controls -->
+          <div class="admin-actions-bar" style="margin-top:14px;">
+            <label id="csv-ack-wrap" class="field-hint" style="display:flex;align-items:center;gap:8px;" hidden><input type="checkbox" id="csv-ack-rejected" /> <span id="csv-ack-text">I acknowledge rejected records will be skipped.</span></label>
+            <button class="btn btn--primary btn--sm" id="btn-csv-confirm" type="button">Confirm Import</button>
+            <button class="btn btn--soft btn--sm" id="btn-csv-error-report" type="button" hidden>Download Validation Error Report</button>
+            <button class="btn btn--outline btn--sm" id="btn-csv-cancel" type="button">Cancel</button>
+            <button class="btn btn--soft btn--sm" id="btn-csv-retry" type="button" hidden>Retry Failed Records</button>
+          </div>
+
+          <!-- Failed-Record Report -->
+          <div id="csv-conflict-info" class="field-hint" style="margin-top:10px;"></div>
+          <div id="csv-failed-section" style="margin-top:18px;" hidden>
+            <h3 style="font-size:0.95rem;color:var(--color-deep);margin-bottom:6px;">Failed-Record Validation Report</h3>
+            <div class="csv-errors-list" id="csv-errors-list"></div>
+          </div>
+
+          <!-- Parsed Record Preview Table -->
+          <div style="margin-top:18px;">
+            <div class="admin-card-head" style="margin-bottom:10px;">
+              <h3 style="font-size:0.95rem;color:var(--color-deep);">Parsed Record Preview (In-Memory Only)</h3>
+              <span class="field-hint" id="csv-preview-meta"></span>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" aria-label="Parsed CSV preview">
+                <thead>
+                  <tr>
+                    <th scope="col">Row</th>
+                    <th scope="col">PRN</th>
+                    <th scope="col">Full Name</th>
+                    <th scope="col">Dept</th>
+                    <th scope="col">Sem</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Validation</th>
+                  </tr>
+                </thead>
+                <tbody id="csv-preview-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-pagination">
+              <span id="csv-preview-page-info"></span>
+              <div class="admin-actions-bar">
+                <button class="btn btn--outline btn--sm" id="btn-csv-prev" type="button">Previous</button>
+                <button class="btn btn--outline btn--sm" id="btn-csv-next" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Import Job History (genuine backend progress) -->
+      <section class="admin-card" id="import-history" aria-labelledby="import-history-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="import-history-heading" class="admin-card-title">Import Job History</h2>
+            <p class="admin-card-sub">Durable server-side jobs. Resume, retry transient failures, or download a failed-record report.</p>
+          </div>
+          <button class="btn btn--outline btn--sm" id="btn-refresh-jobs" type="button">Refresh</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" aria-label="Import jobs">
+            <thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">Provisioned</th><th scope="col">Failed</th><th scope="col">Skipped</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="import-jobs-body"></tbody>
+          </table>
+        </div>
+        <p class="field-hint" id="import-jobs-empty">No import jobs yet.</p>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-students.js"></script>
+  </body>
+</html>

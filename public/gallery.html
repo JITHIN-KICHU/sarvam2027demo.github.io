@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Gallery — SARVAM 2027 | Government Polytechnic College, Ezhukone</title>
+    <meta
+      name="description"
+      content="Authorized festival photos, videos, albums, and highlights from SARVAM 2027 at Government Polytechnic College, Ezhukone."
+    />
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/branding/app-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/app-icon-180.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/public-pages.css" />
+    <link rel="stylesheet" href="css/ai-assistant.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="SARVAM 2027 Home — Government Polytechnic College, Ezhukone">
+          <img class="brand-mark" src="assets/branding/app-icon.svg" alt="SARVAM 2027 emblem" width="42" height="42" />
+          <span class="brand-text">
+            <span class="brand-name">Government Polytechnic College</span>
+            <span class="brand-location">Ezhukone</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="events.html">Events</a>
+          <a class="nav-link" href="live-score.html">Live Score</a>
+          <a class="nav-link" href="results.html">Results</a>
+          <a class="nav-link nav-link--active" href="gallery.html" aria-current="page">Gallery</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <div class="desktop-auth">
+          <a class="btn btn--outline" href="student/login.html">Student Login</a>
+          <a class="btn btn--primary" href="admin/login.html">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" />
+              <path d="m9 12 2 2 4-5" />
+            </svg>
+            <span>Admin</span>
+          </a>
+        </div>
+
+        <div class="mobile-header-actions">
+          <a class="icon-btn" href="announcements.html" aria-label="Official announcements">
+            <img src="assets/icons/bell.svg" alt="" width="21" height="21" />
+          </a>
+          <button class="icon-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
+            <img src="assets/icons/menu.svg" alt="" width="21" height="21" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile menu" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="drawer-title">SARVAM 2027</span>
+        <button class="icon-btn" id="mobile-drawer-close" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile drawer links">
+        <a class="drawer-link" href="index.html"><span>Home</span></a>
+        <a class="drawer-link" href="events.html"><span>Events</span></a>
+        <a class="drawer-link" href="live-score.html"><span>Live Score</span></a>
+        <a class="drawer-link" href="results.html"><span>Results</span></a>
+        <a class="drawer-link drawer-link--active" href="gallery.html" aria-current="page"><span>Gallery</span></a>
+        <a class="drawer-link" href="about.html"><span>About</span></a>
+        <a class="drawer-link" href="schedule.html"><span>Event Schedule</span></a>
+        <a class="drawer-link" href="announcements.html"><span>Announcements</span></a>
+      </nav>
+      <div class="drawer-divider"></div>
+      <div class="drawer-portals">
+        <a class="btn btn--outline" href="student/login.html">Student Login</a>
+        <a class="btn btn--primary" href="admin/login.html">Admin Portal</a>
+      </div>
+    </aside>
+
+    <div class="page-shell">
+      <main id="main-content" class="page-main-content">
+        <!-- Camera-Themed Illustrated Banner -->
+        <section class="page-banner" aria-labelledby="gallery-page-title">
+          <div class="container page-banner-inner">
+            <div class="page-banner-copy">
+              <p class="banner-brand-line">SARVAM <span class="banner-brand-year">2027</span></p>
+              <p class="banner-sub-rule">Arts Festival</p>
+              <h1 class="page-title" id="gallery-page-title">Gallery</h1>
+              <p class="page-lead">
+                Authorized festival moments, performances and memories from SARVAM 2027.
+              </p>
+            </div>
+            <div class="page-banner-art-wrap" aria-hidden="true">
+              <img class="page-banner-art" src="assets/banners/gallery.webp" alt="" width="1003" height="260" fetchpriority="high" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Media Counters Strip -->
+        <section class="info-strip-wrap" aria-label="Gallery media counters">
+          <div class="container">
+            <div class="info-strip info-strip--counters">
+              <div class="info-strip-item">
+                <img src="assets/icons/camera.svg" alt="" width="24" height="24" />
+                <div class="counter-stack">
+                  <strong class="info-strip-value" id="gal-photos-count">0</strong>
+                  <span class="info-strip-label">Photos</span>
+                </div>
+              </div>
+              <div class="info-strip-item">
+                <img src="assets/icons/film.svg" alt="" width="24" height="24" />
+                <div class="counter-stack">
+                  <strong class="info-strip-value" id="gal-videos-count">0</strong>
+                  <span class="info-strip-label">Videos</span>
+                </div>
+              </div>
+              <div class="info-strip-item">
+                <img src="assets/icons/book.svg" alt="" width="24" height="24" />
+                <div class="counter-stack">
+                  <strong class="info-strip-value" id="gal-albums-count">0</strong>
+                  <span class="info-strip-label">Albums</span>
+                </div>
+              </div>
+              <div class="info-strip-item">
+                <img src="assets/icons/trophy.svg" alt="" width="24" height="24" />
+                <div class="counter-stack">
+                  <strong class="info-strip-value" id="gal-events-count">0</strong>
+                  <span class="info-strip-label">Events Covered</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Chips & Media Search -->
+        <section class="controls-section" aria-label="Filter and search gallery media">
+          <div class="container">
+            <div class="controls-bar">
+              <div class="filter-chips" id="gal-filter-chips" role="tablist" aria-label="Media type filters"></div>
+              <div class="controls-inputs">
+                <div class="search-box">
+                  <img src="assets/icons/search.svg" alt="" width="17" height="17" />
+                  <label class="sr-only" for="gal-search-input">Search gallery</label>
+                  <input
+                    class="search-input"
+                    id="gal-search-input"
+                    type="search"
+                    placeholder="Search gallery..."
+                    maxlength="80"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Responsive Media Grid / Empty State -->
+        <section class="page-section" aria-labelledby="gallery-grid-heading">
+          <div class="container">
+            <div class="section-bar">
+              <h2 class="section-heading" id="gallery-grid-heading">Published Media</h2>
+              <span class="status-tag status-tag--neutral" id="gal-visible-count">0 items</span>
+            </div>
+            <div id="gal-media-container" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <img class="page-corner-wave page-corner-wave--left" src="assets/decorations/corner-left.png" alt="" width="308" height="134" aria-hidden="true" decoding="async" />
+      <img class="page-corner-wave page-corner-wave--right" src="assets/decorations/corner-right.png" alt="" width="269" height="165" aria-hidden="true" decoding="async" />
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <img class="footer-logo" src="assets/branding/logo.svg" alt="SARVAM Arts Festival 2027" width="170" height="45" loading="lazy" />
+            <p class="footer-desc">
+              Official arts festival portal of Government Polytechnic College, Ezhukone, bringing together Computer Hardware Engineering, Electrical Engineering, and Mechanical Engineering.
+            </p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Festival</h2>
+            <ul class="footer-list">
+              <li><a class="footer-link" href="index.html">Home</a></li>
+              <li><a class="footer-link" href="events.html">Events</a></li>
+              <li><a class="footer-link" href="live-score.html">Live Score</a></li>
+              <li><a class="footer-link" href="results.html">Results</a></li>
+              <li><a class="footer-link" href="gallery.html">Gallery</a></li>
+              <li><a class="footer-link" href="about.html">About</a></li>
+              <li><a class="footer-link" href="schedule.html">Schedule</a></li>
+              <li><a class="footer-link" href="announcements.html">Announcements</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Portals</h2>
+            <ul class="footer-list">
+              <li><a class="footer-link" href="student/login.html">Student Portal</a></li>
+              <li><a class="footer-link" href="#certificates" data-upcoming="certificates">Certificate Wallet</a></li>
+              <li><a class="footer-link" href="admin/login.html">Faculty Admin Dashboard</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2027 SARVAM Arts Festival — Government Polytechnic College, Ezhukone.</p>
+          <p>Government Polytechnic College, Ezhukone</p>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <a class="bottom-nav-item" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z" /></svg>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav-item" href="events.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v5m10-5v5M3 10h18" /></svg>
+        <span>Events</span>
+      </a>
+      <a class="bottom-nav-item" href="live-score.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 18v-5h3v5m3 0V8h3v10m3 0V3h3v15" /></svg>
+        <span>Live Score</span>
+      </a>
+      <a class="bottom-nav-item" href="results.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5m-4 1v6m-5 1h10" /></svg>
+        <span>Results</span>
+      </a>
+      <button class="bottom-nav-item" type="button" data-upcoming="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2z" /></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Image / Video / Album Preview Modal -->
+    <div class="modal-backdrop" id="gallery-preview-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-preview-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog--wide">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow" data-detail-eyebrow>Gallery Preview</span>
+            <h2 class="modal-title" id="gallery-preview-title" data-detail-title>Media</h2>
+          </div>
+          <button class="icon-btn" type="button" data-detail-close aria-label="Close media preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div data-detail-body></div>
+        <div class="modal-actions">
+          <button class="btn btn--primary btn--sm" type="button" data-detail-close>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="status-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="status-modal-title" aria-describedby="status-modal-body" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow" id="status-modal-eyebrow">Notice</span>
+            <h2 class="modal-title" id="status-modal-title">Unavailable</h2>
+          </div>
+          <button class="icon-btn" id="status-modal-close" type="button" aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <p class="modal-body" id="status-modal-body"></p>
+        <div class="modal-actions">
+          <button class="btn btn--primary btn--sm" id="status-modal-dismiss" type="button">Understood</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/pages/gallery.js"></script>
+  </body>
+</html>

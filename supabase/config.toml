@@ -1,0 +1,93 @@
+# ==============================================================================
+# SARVAM 2027 — Supabase Project Configuration (Phase 08)
+# Government Polytechnic College, Ezhukone
+# ==============================================================================
+# Used by Supabase CLI for local development and configuration reference.
+# Public student/admin self-signup is DISABLED; TOTP MFA is ENABLED.
+# ==============================================================================
+
+project_id = "sarvam-2027"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 200
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:8080"
+additional_redirect_urls = [
+  "http://localhost:8080/student/reset-password.html",
+  "http://localhost:8080/student/verify-otp.html",
+  "http://localhost:8080/admin/mfa.html"
+]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# CRITICAL SECURITY REQUIREMENT: Disable public account self-registration
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+
+[auth.email]
+# Public email signup remains disabled via [auth].enable_signup = false;
+# email provider is enabled only for provisioned student/admin login & recovery.
+enable_signup = false
+double_confirm_changes = true
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "60s"
+otp_length = 6
+otp_expiry = 300
+
+[auth.mfa]
+max_enrolled_factors = 5
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[functions.auth-service]
+# Gateway JWT verification is disabled so browser-safe opaque `sb_publishable_*` keys
+# can invoke pre-login PRN/OTP/recovery endpoints; protected actions explicitly verify
+# caller JWTs via `supabase.auth.getUser(token)` inside the Edge Function.
+verify_jwt = false
+
+[functions.admin-students]
+# Gateway JWT verification is disabled for compatibility with `sb_publishable_*` apikey headers;
+# every request inside `admin-students` strictly verifies caller JWT via `supabase.auth.getUser()`,
+# requires `aal === 'aal2'` (verified TOTP MFA), and requires active `administrator_profiles` membership.
+verify_jwt = false
+
+[functions.admin-festival]
+# Gateway JWT verification is disabled for compatibility with `sb_publishable_*` apikey headers;
+# every request inside `admin-festival` strictly verifies caller JWT via `supabase.auth.getUser()`,
+# requires `aal === 'aal2'` (verified TOTP MFA), and requires active `administrator_profiles` membership.
+verify_jwt = false
+
+[functions.admin-results]
+# Gateway JWT verification is disabled for compatibility with `sb_publishable_*` apikey headers;
+# every request inside `admin-results` strictly verifies caller JWT via `supabase.auth.getUser()`,
+# requires `aal === 'aal2'` (verified TOTP MFA), and requires active `administrator_profiles` membership.
+verify_jwt = false
+
+[functions.admin-certificates]
+# Verifies caller JWT via `supabase.auth.getUser()`: student downloads verify active ownership + published
+# non-revoked status; all administrative actions enforce active admin + `aal === 'aal2'` MFA.
+verify_jwt = false
+
+[functions.admin-email]
+# All administrative actions enforce active admin + `aal === 'aal2'` MFA; Brevo webhook events verify
+# configured webhook authentication secret; cron worker invocations verify server cron token.
+verify_jwt = false
+
+[functions.ai-assistant]
+# Public read-only festival assistant endpoint (Gemini API); never exposes secrets or private student data;
+# enforces strict message size limits, prompt-injection boundaries, and server-side rate limiting.
+verify_jwt = false

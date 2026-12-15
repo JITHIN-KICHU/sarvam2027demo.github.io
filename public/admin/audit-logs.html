@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Logs — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="audit-logs" data-admin-title="Audit Logs" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Administrative Audit Trail</h2>
+            <p class="admin-card-sub">Immutable log for student imports, account changes, deletions, programme updates, result publications, score corrections, certificates, and settings. Passwords, OTPs, secret keys, and tokens are never logged.</p>
+          </div>
+          <span class="admin-pill admin-pill--neutral" id="audit-logs-count">0 log entries</span>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input class="admin-input" type="search" placeholder="Search admin identity or record ref..." aria-label="Search audit logs" />
+            <select class="admin-select" aria-label="Filter by affected module">
+              <option value="all">All Modules</option>
+              <option value="students">Students &amp; CSV Imports</option>
+              <option value="programmes">Programmes</option>
+              <option value="results">Results &amp; Score Corrections</option>
+              <option value="certificates">Certificates</option>
+              <option value="settings">Settings</option>
+            </select>
+            <select class="admin-select" aria-label="Filter by action type">
+              <option value="all">All Action Types</option>
+              <option value="import">Student Import</option>
+              <option value="delete">Student Deletion</option>
+              <option value="publish">Publication</option>
+              <option value="correction">Score Correction</option>
+              <option value="settings">Settings Change</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" aria-label="Audit logs table">
+            <thead>
+              <tr>
+                <th scope="col">Timestamp</th>
+                <th scope="col">Administrator</th>
+                <th scope="col">Action Type</th>
+                <th scope="col">Affected Module</th>
+                <th scope="col">Record Reference</th>
+                <th scope="col">Outcome</th>
+                <th scope="col">Correction Reason</th>
+              </tr>
+            </thead>
+            <tbody id="audit-logs-body"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-empty" id="audit-logs-empty" style="margin-top:14px;">
+          <h3 class="admin-empty-title">No administrative audit entries yet</h3>
+          <p class="admin-empty-copy">Audit entries are written strictly by authenticated backend functions after Supabase integration. No fabricated activity is displayed.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

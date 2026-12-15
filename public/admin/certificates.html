@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="certificates" data-admin-title="Certificate Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Certificate Template Upload & Dynamic Field Configuration (Sections 7–8) -->
+      <section class="admin-card" aria-labelledby="cert-tpl-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="cert-tpl-heading" class="admin-card-title">Approved Certificate Template &amp; Dynamic Fields</h2>
+            <p class="admin-card-sub">Upload the original certificate design (PDF, PNG, or JPEG up to 10 MB). Only Student Name and Programme Name are overlaid dynamically. Generation, approval, and publication remain strictly separate stages.</p>
+          </div>
+          <span class="admin-pill admin-pill--warn" id="cert-template-status-pill">Template Awaiting Upload</span>
+        </div>
+
+        <form id="admin-cert-template-form" class="admin-form-grid admin-form-grid--3" novalidate>
+          <input type="hidden" id="cert-template-id" value="" />
+          <div class="admin-field">
+            <label for="cert-template-file">Upload Original Template (PDF / PNG / JPEG)</label>
+            <input class="admin-input" id="cert-template-file" type="file" accept="application/pdf,image/png,image/jpeg" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-font-family">PDF Embedded Font</label>
+            <select class="admin-select" id="cert-font-family">
+              <option value="times_roman">Serif Bold (Times / Classic)</option>
+              <option value="helvetica">Sans-Serif Bold (Clean)</option>
+              <option value="courier">Monospace Bold</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="cert-alignment">Dynamic Text Alignment</label>
+            <select class="admin-select" id="cert-alignment">
+              <option value="center">Center</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="cert-font-size">Student Name Font Size (pt)</label>
+            <input class="admin-input" id="cert-font-size" type="number" min="10" max="64" value="24" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-prog-font-size">Programme Name Font Size (pt)</label>
+            <input class="admin-input" id="cert-prog-font-size" type="number" min="10" max="54" value="18" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-text-color">Text Colour (Hex)</label>
+            <input class="admin-input" id="cert-text-color" type="text" value="#291F25" maxlength="7" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-name-x">Student Name X Position (%)</label>
+            <input class="admin-input" id="cert-name-x" type="number" min="5" max="95" step="0.5" value="50" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-name-y">Student Name Y Position (%)</label>
+            <input class="admin-input" id="cert-name-y" type="number" min="5" max="95" step="0.5" value="48" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-max-width">Text Bounding Width (%)</label>
+            <input class="admin-input" id="cert-max-width" type="number" min="20" max="95" step="1" value="72" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-prog-x">Programme Name X Position (%)</label>
+            <input class="admin-input" id="cert-prog-x" type="number" min="5" max="95" step="0.5" value="50" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-prog-y">Programme Name Y Position (%)</label>
+            <input class="admin-input" id="cert-prog-y" type="number" min="5" max="95" step="0.5" value="60" />
+          </div>
+          <div class="admin-field">
+            <label for="cert-require-attendance">Participation Eligibility Policy</label>
+            <select class="admin-select" id="cert-require-attendance">
+              <option value="true">Require Marked Present Attendance</option>
+              <option value="false">Approved Registration Sufficient</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--full">
+            <p class="field-hint" id="cert-config-preview"></p>
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--outline btn--sm" type="button" id="btn-cert-upload-tpl">Upload Original Template</button>
+            <button class="btn btn--outline btn--sm" type="submit" id="btn-cert-save-config">Save Field Configuration</button>
+            <button class="btn btn--soft btn--sm" type="button" id="btn-cert-preview-sample">Preview Field Placement PDF</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Individual & Bounded Bulk Certificate Generation (Sections 9–11) -->
+      <section class="admin-card" aria-labelledby="cert-gen-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="cert-gen-heading" class="admin-card-title">Eligible Students &amp; PDF Generation</h2>
+            <p class="admin-card-sub">Eligibility is verified server-side from approved registrations, attendance, and published competition results. Bulk generation executes in bounded batches with interrupted-job recovery.</p>
+          </div>
+        </div>
+
+        <div class="admin-form-grid admin-form-grid--3">
+          <div class="admin-field">
+            <label for="cert-programme">Programme</label>
+            <select class="admin-select" id="cert-programme"><option value="">Select programme...</option></select>
+          </div>
+          <div class="admin-field">
+            <label for="cert-type">Certificate Type</label>
+            <select class="admin-select" id="cert-type">
+              <option value="participation">Participation Certificate</option>
+              <option value="achievement">Achievement Certificate (Published Winners)</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="cert-student">Eligible Student (For Individual Generation)</label>
+            <select class="admin-select" id="cert-student"><option value="">Select programme first...</option></select>
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-cert-gen-single">Generate Individual PDF</button>
+            <button class="btn btn--primary btn--sm" type="button" id="btn-cert-gen-bulk">Bulk Generate Eligible Students</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-cert-resume-job" hidden>Resume / Retry Interrupted Job</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--color-porcelain);border:1px solid var(--color-border-soft);">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+            <strong id="cert-progress-label">Generation Progress: Idle (0 generated, 0 skipped, 0 failed)</strong>
+            <span id="cert-progress-pct">0%</span>
+          </div>
+          <div class="csv-progress-bar"><div class="csv-progress-fill" id="cert-progress-bar" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <!-- Generated Certificates Review, Approval, Publication & Revocation (Sections 14–18) -->
+      <section class="admin-card" aria-labelledby="cert-list-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="cert-list-heading" class="admin-card-title">Generated Certificates &amp; Publication Queue</h2>
+            <p class="admin-card-sub">Private PDF storage and ownership verification ensure students only access approved, published, non-revoked certificates belonging to them.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-cert-publish-bulk">Publish Approved Certificates</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-cert-export">Export Register CSV</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap" id="cert-table-wrap" hidden>
+          <table class="admin-table" aria-label="Generated certificates ledger">
+            <thead>
+              <tr>
+                <th scope="col">Certificate No. &amp; Student</th>
+                <th scope="col">Programme &amp; Type</th>
+                <th scope="col">Approval</th>
+                <th scope="col">Publication</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cert-table-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-empty" id="cert-empty-state">
+          <h3 class="admin-empty-title">No generated certificates yet</h3>
+          <p class="admin-empty-copy">Upload the official certificate template and generate individual or bulk PDFs for eligible students above.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

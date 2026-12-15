@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Import &amp; Export — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="import-export" data-admin-title="Import & Export Center" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Working Blank Template Download + Student CSV Import Link -->
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Student Bulk CSV Import &amp; Template</h2>
+            <p class="admin-card-sub">Download the clean blank CSV template (headings only, zero sample students) or launch the client-side CSV validator.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--primary btn--sm" type="button" data-download-csv-template>Download Blank CSV Template</button>
+            <a class="btn btn--outline btn--sm" href="students.html#csv-import">Open CSV Import Workflow →</a>
+          </div>
+        </div>
+        <p class="field-hint">Template headings: <code>prn,full_name,department,semester,email</code></p>
+      </section>
+
+      <!-- Centralized Database Export Controls (Honestly Unavailable Until Backend Connected) -->
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Authorized Data Exports &amp; Backups</h2>
+            <p class="admin-card-sub">Database-dependent exports remain unavailable until Supabase backend integration. No fabricated export files are generated.</p>
+          </div>
+        </div>
+        <div class="admin-grid-3">
+          <div class="admin-kpi"><span class="admin-kpi-label">Student CSV Export</span><button class="btn btn--outline btn--sm" type="button" id="btn-export-all-students">Export Students</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Programme Data Export</span><button class="btn btn--outline btn--sm" type="button" data-festival-export="export-programmes">Export Programmes</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Registration Export</span><button class="btn btn--outline btn--sm" type="button" data-festival-export="export-registrations">Export Registrations</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Approved Participants Export</span><button class="btn btn--outline btn--sm" type="button" data-festival-export="export-approved-participants">Export Approved</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Group Members Export</span><button class="btn btn--outline btn--sm" type="button" data-festival-export="export-group-members">Export Group Members</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Schedule Export</span><button class="btn btn--outline btn--sm" type="button" data-festival-export="export-schedule">Export Schedule</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Attendance Export</span><button class="btn btn--outline btn--sm" type="button" data-festival-export="export-attendance">Export Attendance</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Programme Results Export</span><button class="btn btn--outline btn--sm" type="button" data-results-export="export-programme-results">Export Results</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Official Standings Export</span><button class="btn btn--outline btn--sm" type="button" data-results-export="export-official-standings">Export Standings</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Score Adjustments Export</span><button class="btn btn--outline btn--sm" type="button" data-results-export="export-score-adjustments">Export Adjustments</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Certificate Records Export</span><button class="btn btn--outline btn--sm" type="button" data-admin-pending="Certificate Records Export">Export Certificates</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Notification Records Export</span><button class="btn btn--outline btn--sm" type="button" data-admin-pending="Notification Records Export">Export Notifications</button></div>
+          <div class="admin-kpi"><span class="admin-kpi-label">Authorized Backup Management</span><button class="btn btn--outline btn--sm" type="button" data-admin-pending="Authorized Backup">Manage Backups</button></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

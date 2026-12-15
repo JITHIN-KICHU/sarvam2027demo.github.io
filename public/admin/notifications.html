@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="notifications" data-admin-title="Student Notifications" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">In-App Student Notification Dispatch</h2>
+            <p class="admin-card-sub">Deliver targeted portal alerts for schedule changes, registration updates, results, and certificates (no SMS).</p>
+          </div>
+          <a class="btn btn--outline btn--sm" href="email.html">Email Management →</a>
+        </div>
+        <form class="admin-form-grid" data-admin-form-pending="Student Notification Dispatch" novalidate>
+          <div class="admin-field">
+            <label for="notif-target">Recipient Targeting</label>
+            <select class="admin-select" id="notif-target">
+              <option value="all">All Active Students</option>
+              <option value="che">CHE Department</option>
+              <option value="ee">EE Department</option>
+              <option value="me">ME Department</option>
+              <option value="programme">Specific Programme Participants</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="notif-cat">Notification Category</label>
+            <select class="admin-select" id="notif-cat">
+              <option value="announcement">Important Announcement</option>
+              <option value="registration">Registration Update</option>
+              <option value="schedule">Schedule Change</option>
+              <option value="results">Results Published</option>
+              <option value="certificate">Certificate Available</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--full">
+            <label for="notif-title">Notification Title</label>
+            <input class="admin-input" id="notif-title" type="text" placeholder="Enter concise notification headline" />
+          </div>
+          <div class="admin-field admin-field--full">
+            <label for="notif-body">Message</label>
+            <textarea class="admin-textarea" id="notif-body" placeholder="Notification message..."></textarea>
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--primary btn--sm" type="submit">Queue Notification</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><h2 class="admin-card-title">Notification Dispatch History</h2><span class="admin-pill admin-pill--neutral">0 sent</span></div>
+        <div class="admin-empty">
+          <h3 class="admin-empty-title">No dispatched student notifications</h3>
+          <p class="admin-empty-copy">Real notification delivery logs will appear here once Supabase backend communication tables are connected.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

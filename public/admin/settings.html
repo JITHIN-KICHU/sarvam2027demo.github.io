@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Settings — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="settings" data-admin-title="Festival & Admin Settings" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Festival & Operational Configuration -->
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Festival Configuration</h2>
+            <p class="admin-card-sub">All festival metadata will be controlled from Supabase after integration. API keys and database passwords are never editable from frontend settings.</p>
+          </div>
+        </div>
+        <form class="admin-form-grid" data-admin-form-pending="Festival Configuration Save" novalidate>
+          <div class="admin-field">
+            <label for="set-festival-name">Festival Name</label>
+            <input class="admin-input" id="set-festival-name" type="text" value="SARVAM 2027" />
+          </div>
+          <div class="admin-field">
+            <label for="set-venue">Venue Information</label>
+            <input class="admin-input" id="set-venue" type="text" value="Government Polytechnic College, Ezhukone" />
+          </div>
+          <div class="admin-field">
+            <label for="set-start-date">Official Start Date (TBA)</label>
+            <input class="admin-input" id="set-start-date" type="date" />
+          </div>
+          <div class="admin-field">
+            <label for="set-end-date">Official End Date (TBA)</label>
+            <input class="admin-input" id="set-end-date" type="date" />
+          </div>
+          <div class="admin-field">
+            <label for="set-reg-state">Registration Availability</label>
+            <select class="admin-select" id="set-reg-state">
+              <option value="closed">Closed (Pre-Launch)</option>
+              <option value="open">Open for Verified Students</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="set-res-pub">Result Publication Mode</label>
+            <select class="admin-select" id="set-res-pub">
+              <option value="review">Require Faculty Review Before Publishing</option>
+              <option value="paused">Temporarily Hold Public Publication</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--full">
+            <label>Official Participating Departments (Fixed College Scope)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <span class="admin-pill admin-pill--neutral">CHE — Computer Hardware Engineering</span>
+              <span class="admin-pill admin-pill--neutral">EE — Electrical Engineering</span>
+              <span class="admin-pill admin-pill--neutral">ME — Mechanical Engineering</span>
+            </div>
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--primary btn--sm" type="submit">Save Festival Settings</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Certificate, Email & Emergency Operational Controls -->
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head"><h2 class="admin-card-title">Certificate &amp; Email Preferences</h2></div>
+          <form class="admin-form-grid" data-admin-form-pending="Certificate & Email Preferences Save" novalidate>
+            <div class="admin-field admin-field--full">
+              <label for="set-cert-mode">Certificate Eligibility Rule</label>
+              <select class="admin-select" id="set-cert-mode">
+                <option value="attendance">Require Confirmed Attendance + Publication</option>
+                <option value="winners">Published Winners + Verified Participants</option>
+              </select>
+            </div>
+            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;"><input type="checkbox" checked /> Enable optional registration confirmation emails</label>
+            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;"><input type="checkbox" checked /> Enable optional schedule update emails</label>
+            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#8D2948;font-weight:600;"><input type="checkbox" /> Emergency operational pause: freeze public registrations &amp; non-essential emails (security remains enforced)</label>
+            <div class="admin-actions-bar admin-field--full"><button class="btn btn--primary btn--sm" type="submit">Save Operational Settings</button></div>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head"><h2 class="admin-card-title">Administrator Account Security &amp; MFA</h2></div>
+          <p class="field-hint" style="margin-bottom:14px;">
+            Creation of additional administrator accounts is restricted to authorized institutional procedures. Security controls cannot be disabled during emergencies.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a class="btn btn--outline btn--sm" href="mfa.html">Manage Administrator MFA (TOTP)</a>
+            <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Administrator Password Change">Change Administrator Password</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results &amp; Live Scores — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="results" data-admin-title="Results & Live Score Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Analytics Summary Strip (Section 28) -->
+      <section class="admin-kpi-grid" aria-label="Results operational analytics">
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Published Results</span>
+          <strong class="admin-kpi-value" id="res-kpi-published">0</strong>
+          <span class="admin-kpi-note" id="res-kpi-published-note">0 completed competitions</span>
+        </article>
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Draft &amp; Review Queue</span>
+          <strong class="admin-kpi-value" id="res-kpi-drafts">0</strong>
+          <span class="admin-kpi-note" id="res-kpi-drafts-note">Hidden from public &amp; scoreboard</span>
+        </article>
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">CHE / EE / ME Standings</span>
+          <strong class="admin-kpi-value" id="res-kpi-standings">0 · 0 · 0</strong>
+          <span class="admin-kpi-note" id="res-kpi-standings-note">Tie-aware official totals</span>
+        </article>
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Publication Policy</span>
+          <strong class="admin-kpi-value" id="res-kpi-mode">Review</strong>
+          <span class="admin-kpi-note" id="res-kpi-mode-note">Requires explicit confirmation</span>
+        </article>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-tabs" role="tablist" data-tab-group="results-scores">
+          <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-tab-target="tab-results-entry">Results Management</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab-target="tab-scoring-rules">Scoring Rules</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab-target="tab-live-scores">Live Scores &amp; Adjustments (CHE / EE / ME)</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab-target="tab-results-history">Result History &amp; Exports</button>
+        </div>
+
+        <!-- Tab 1: Results Entry, Preview, Publication & Correction (Sections 8–14, 25–26) -->
+        <div id="tab-results-entry" class="admin-tab-panel" data-tab-panel="results-scores">
+          <form id="admin-result-form" class="admin-form-grid admin-form-grid--3" novalidate>
+            <input type="hidden" id="res-edit-id" value="" />
+            <div class="admin-field">
+              <label for="res-programme">Programme</label>
+              <select class="admin-select" id="res-programme"><option value="">Select programme...</option></select>
+            </div>
+            <div class="admin-field">
+              <label for="res-candidate-search">Filter Eligible Participants</label>
+              <input class="admin-input" id="res-candidate-search" type="search" placeholder="Filter by PRN, name, team, or CHE/EE/ME..." />
+            </div>
+            <div class="admin-field">
+              <label for="res-participant">Eligible Participant / Team</label>
+              <select class="admin-select" id="res-participant"><option value="">Select programme first...</option></select>
+            </div>
+            <div class="admin-field">
+              <label for="res-position">Official Position / Award</label>
+              <select class="admin-select" id="res-position">
+                <option value="1st">First Position</option>
+                <option value="2nd">Second Position</option>
+                <option value="3rd">Third Position</option>
+                <option value="grade_a">A Grade</option>
+                <option value="grade_b">B Grade</option>
+                <option value="grade_c">C Grade</option>
+                <option value="special">Approved Special Category</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="res-rule-select">Approved Scoring Rule</label>
+              <select class="admin-select" id="res-rule-select"><option value="">Auto-match active rule for position</option></select>
+            </div>
+            <div class="admin-field">
+              <label for="res-points">Department Points (Per Entry — Never Multiplied by Group Size)</label>
+              <input class="admin-input" id="res-points" type="number" min="0" max="500" placeholder="Populated from active scoring rule" />
+            </div>
+            <div class="admin-field">
+              <label for="res-state">Draft Workflow State</label>
+              <select class="admin-select" id="res-state">
+                <option value="draft">Draft (Hidden from Public)</option>
+                <option value="review">Ready for Review</option>
+              </select>
+            </div>
+            <div class="admin-field" style="grid-column: span 2;">
+              <label for="res-notes">Jury / Result Notes (Optional)</label>
+              <input class="admin-input" id="res-notes" type="text" placeholder="Tie-break remark or jury note..." />
+            </div>
+            <div class="admin-actions-bar admin-field--full">
+              <button class="btn btn--outline btn--sm" type="submit" id="btn-res-save-draft">Save Draft Result</button>
+              <button class="btn btn--primary btn--sm" type="button" id="btn-res-preview-publish">Preview &amp; Publish Programme Results</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-res-reset">Clear Selection</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-res-export-quick">Export Results CSV</button>
+            </div>
+          </form>
+
+          <div class="admin-table-wrap" id="res-programme-table-wrap" style="margin-top:18px;" hidden>
+            <table class="admin-table" aria-label="Programme results ledger">
+              <thead>
+                <tr>
+                  <th scope="col">Position</th>
+                  <th scope="col">Winner / Group Team</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Dept Points</th>
+                  <th scope="col">Attendance</th>
+                  <th scope="col">Status &amp; Rev</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="res-programme-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="admin-empty" id="res-empty-state" style="margin-top:18px;">
+            <h3 class="admin-empty-title">No draft or published results loaded</h3>
+            <p class="admin-empty-copy">Select a programme above to review eligible approved participants, save draft placements, preview score impact, or publish/correct official results.</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Configurable Scoring Rules (Section 7 — Zero Hardcoded Points) -->
+        <div id="tab-scoring-rules" class="admin-tab-panel" data-tab-panel="results-scores" hidden>
+          <p class="field-hint" style="margin-bottom:14px;">
+            Configure faculty-approved scoring rules before entering results. Modifying a rule increments its version and never silently rewrites previously published results.
+          </p>
+          <form id="admin-scoring-rule-form" class="admin-form-grid admin-form-grid--3" novalidate>
+            <input type="hidden" id="rule-edit-id" value="" />
+            <div class="admin-field">
+              <label for="rule-name">Official Rule Name</label>
+              <input class="admin-input" id="rule-name" type="text" placeholder="e.g., Individual First Place" required />
+            </div>
+            <div class="admin-field">
+              <label for="rule-type">Competition Type</label>
+              <select class="admin-select" id="rule-type">
+                <option value="individual">Individual Competition</option>
+                <option value="group">Group Competition (Per Team Entry)</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="rule-position">Official Position / Category</label>
+              <select class="admin-select" id="rule-position">
+                <option value="1st">First Position</option>
+                <option value="2nd">Second Position</option>
+                <option value="3rd">Third Position</option>
+                <option value="grade_a">A Grade</option>
+                <option value="grade_b">B Grade</option>
+                <option value="grade_c">C Grade</option>
+                <option value="special">Special Award</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="rule-programme">Rule Scope</label>
+              <select class="admin-select" id="rule-programme">
+                <option value="global">Global Default Rule</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="rule-points">Approved Department Points</label>
+              <input class="admin-input" id="rule-points" type="number" min="0" max="500" placeholder="Enter approved points" required />
+            </div>
+            <div class="admin-field">
+              <label for="rule-personal-mode">Student Personal Points Policy</label>
+              <select class="admin-select" id="rule-personal-mode">
+                <option value="full">Match Award Points (Individual Standard)</option>
+                <option value="none">Record Achievement Position Only (0 Personal Pts)</option>
+                <option value="custom">Custom Personal Points Value</option>
+              </select>
+            </div>
+            <div class="admin-field" id="rule-personal-val-wrap" hidden>
+              <label for="rule-personal-val">Custom Personal Points</label>
+              <input class="admin-input" id="rule-personal-val" type="number" min="0" max="500" placeholder="Personal points per recipient" />
+            </div>
+            <div class="admin-field">
+              <label for="rule-attendance-req">Attendance Requirement</label>
+              <select class="admin-select" id="rule-attendance-req">
+                <option value="false">Approved Registration Sufficient</option>
+                <option value="true">Require Marked Present Attendance</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="rule-active">Rule Status</label>
+              <select class="admin-select" id="rule-active">
+                <option value="true">Active</option>
+                <option value="false">Disabled</option>
+              </select>
+            </div>
+            <div class="admin-actions-bar admin-field--full">
+              <button class="btn btn--primary btn--sm" type="submit">Save Scoring Rule</button>
+              <button class="btn btn--outline btn--sm" type="button" id="btn-rule-reset">Clear / New Rule</button>
+            </div>
+          </form>
+
+          <div class="admin-table-wrap" id="scoring-rules-table-wrap" style="margin-top:16px;" hidden>
+            <table class="admin-table" aria-label="Configured scoring rules">
+              <thead>
+                <tr>
+                  <th scope="col">Rule &amp; Scope</th>
+                  <th scope="col">Type &amp; Position</th>
+                  <th scope="col">Dept Points</th>
+                  <th scope="col">Personal Policy</th>
+                  <th scope="col">Version &amp; Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="scoring-rules-tbody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty" id="scoring-rules-empty" style="margin-top:16px;">
+            <h3 class="admin-empty-title">No scoring rules configured yet</h3>
+            <p class="admin-empty-copy">No point values are hardcoded. Add official faculty-approved individual and group scoring rules above.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Live Score Management & Authorized Manual Adjustments (Sections 15, 16, 27) -->
+        <div id="tab-live-scores" class="admin-tab-panel" data-tab-panel="results-scores" hidden>
+          <div class="admin-kpi-grid admin-kpi-grid--3" style="margin-bottom:18px;">
+            <article class="admin-kpi">
+              <span class="admin-kpi-label">CHE — Computer Hardware Engineering</span>
+              <strong class="admin-kpi-value" id="admin-score-che">0</strong>
+              <span class="admin-kpi-note" id="admin-rank-che">Awaiting official results</span>
+            </article>
+            <article class="admin-kpi">
+              <span class="admin-kpi-label">EE — Electrical Engineering</span>
+              <strong class="admin-kpi-value" id="admin-score-ee">0</strong>
+              <span class="admin-kpi-note" id="admin-rank-ee">Awaiting official results</span>
+            </article>
+            <article class="admin-kpi">
+              <span class="admin-kpi-label">ME — Mechanical Engineering</span>
+              <strong class="admin-kpi-value" id="admin-score-me">0</strong>
+              <span class="admin-kpi-note" id="admin-rank-me">Awaiting official results</span>
+            </article>
+          </div>
+
+          <p class="field-hint" style="margin-bottom:16px;">
+            Uncontrolled manual +/- score buttons are omitted so department totals always match published competition results plus audited adjustments. Tied departments are never assigned invented rankings.
+          </p>
+
+          <div class="admin-card" style="background:var(--color-porcelain);box-shadow:none;border:1px solid var(--color-border-soft);margin-bottom:16px;">
+            <h3 style="font-size:1rem;color:var(--color-deep);margin-bottom:10px;">Scoring Operational Policy</h3>
+            <div class="admin-form-grid admin-form-grid--3">
+              <div class="admin-field">
+                <label for="policy-pub-mode">Result Publication Mode</label>
+                <select class="admin-select" id="policy-pub-mode">
+                  <option value="review">Active (Faculty Review &amp; Confirm)</option>
+                  <option value="paused">Paused (Hold Public Publication)</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="policy-mixed-group">Mixed-Department Group Rule</label>
+                <select class="admin-select" id="policy-mixed-group">
+                  <option value="leader_department">Credit Team Leader Department Once</option>
+                  <option value="no_department_points">Personal Achievement Only (0 Dept Pts)</option>
+                  <option value="require_same_department">Block Mixed-Department Group Points</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="policy-manual-adj">Manual Score Adjustments</label>
+                <select class="admin-select" id="policy-manual-adj">
+                  <option value="false">Disabled (Default Until Faculty Approval)</option>
+                  <option value="true">Enabled (MFA + Mandatory Audit Reason)</option>
+                </select>
+              </div>
+              <div class="admin-actions-bar admin-field--full">
+                <button class="btn btn--outline btn--sm" type="button" id="btn-save-scoring-policy">Save Scoring Policy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card" style="background:var(--color-porcelain);box-shadow:none;border:1px solid var(--color-border-soft);">
+            <h3 style="font-size:1rem;color:var(--color-deep);margin-bottom:10px;">Authorized Manual Score Adjustment (Audit-Logged)</h3>
+            <form id="admin-score-correction-form" class="admin-form-grid admin-form-grid--3" novalidate>
+              <div class="admin-field">
+                <label for="corr-dept">Department</label>
+                <select class="admin-select" id="corr-dept">
+                  <option value="CHE">CHE — Computer Hardware Engineering</option>
+                  <option value="EE">EE — Electrical Engineering</option>
+                  <option value="ME">ME — Mechanical Engineering</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="corr-delta">Points Delta (+ or - Integer)</label>
+                <input class="admin-input" id="corr-delta" type="number" min="-500" max="500" placeholder="e.g., -5 or 10" />
+              </div>
+              <div class="admin-field">
+                <label for="corr-programme">Related Programme (Optional)</label>
+                <select class="admin-select" id="corr-programme"><option value="">General Festival Adjustment</option></select>
+              </div>
+              <div class="admin-field admin-field--full">
+                <label for="score-correction-reason">Mandatory Committee Justification (Minimum 10 Characters)</label>
+                <textarea class="admin-textarea" id="score-correction-reason" placeholder="Document official faculty appeal or penalty justification..."></textarea>
+              </div>
+              <div class="admin-actions-bar admin-field--full">
+                <button class="btn btn--primary btn--sm" type="submit" id="btn-submit-score-adj">Preview &amp; Submit Adjustment</button>
+              </div>
+            </form>
+
+            <div class="admin-table-wrap" id="score-adjustments-wrap" style="margin-top:14px;" hidden>
+              <table class="admin-table" aria-label="Authorized score adjustments">
+                <thead>
+                  <tr>
+                    <th scope="col">Timestamp (IST)</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Delta</th>
+                    <th scope="col">Reason &amp; Admin</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="score-adjustments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Result History & Authorized CSV Exports (Sections 31 & 34) -->
+        <div id="tab-results-history" class="admin-tab-panel" data-tab-panel="results-scores" hidden>
+          <div class="admin-actions-bar" style="margin-bottom:16px;flex-wrap:wrap;">
+            <button class="btn btn--outline btn--sm" type="button" data-results-export="export-programme-results">Export Programme Results</button>
+            <button class="btn btn--outline btn--sm" type="button" data-results-export="export-official-standings">Export Official Standings</button>
+            <button class="btn btn--outline btn--sm" type="button" data-results-export="export-department-breakdown">Export Dept Breakdown</button>
+            <button class="btn btn--outline btn--sm" type="button" data-results-export="export-individual-achievements">Export Individual Achievements</button>
+            <button class="btn btn--outline btn--sm" type="button" data-results-export="export-group-achievements">Export Group Achievements</button>
+            <button class="btn btn--outline btn--sm" type="button" data-results-export="export-score-adjustments">Export Score Adjustments</button>
+          </div>
+
+          <div class="admin-table-wrap" id="results-history-wrap" hidden>
+            <table class="admin-table" aria-label="Results and scoring audit trail">
+              <thead>
+                <tr>
+                  <th scope="col">Timestamp (IST)</th>
+                  <th scope="col">Administrator</th>
+                  <th scope="col">Operation</th>
+                  <th scope="col">Record</th>
+                  <th scope="col">Reason / Summary</th>
+                </tr>
+              </thead>
+              <tbody id="results-history-tbody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty" id="results-history-empty">
+            <h3 class="admin-empty-title">No result audit events recorded yet</h3>
+            <p class="admin-empty-copy">Every draft save, publication, score correction, unpublication, revocation, rule edit, and export is recorded immutably here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

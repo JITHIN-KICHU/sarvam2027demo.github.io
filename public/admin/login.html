@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — SARVAM 2027 | Faculty Administration</title>
+    <meta name="description" content="Authorized faculty administrator login for SARVAM 2027 at Government Polytechnic College, Ezhukone." />
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="auth-page admin-page" data-disable-assistant="true">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <section class="admin-narrow-guard" aria-label="Desktop screen recommended">
+      <div class="admin-narrow-card">
+        <span class="admin-narrow-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+        </span>
+        <h1 class="admin-narrow-title">Desktop or Laptop Recommended</h1>
+        <p class="admin-narrow-copy">
+          SARVAM 2027 Faculty Administration is designed for desktop and laptop browsers (1024px and wider). Please sign in from a desktop computer.
+        </p>
+        <a class="btn btn--primary btn--sm" href="../index.html">Return to Public Website</a>
+      </div>
+    </section>
+
+    <div class="admin-app" style="display:flex;flex-direction:column;min-height:100dvh;">
+      <header class="site-header auth-header">
+        <div class="container header-inner">
+          <a class="brand" href="../index.html" aria-label="Return to SARVAM 2027 public website">
+            <img class="brand-mark" src="../assets/branding/app-icon.svg" alt="SARVAM 2027 emblem" width="42" height="42" />
+            <span class="brand-text">
+              <span class="brand-name">Government Polytechnic College</span>
+              <span class="brand-location">Ezhukone — Faculty Administration</span>
+            </span>
+          </a>
+          <div class="desktop-auth">
+            <a class="btn btn--outline" href="../index.html">Return to Public Website</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="auth-main">
+        <img class="auth-wave-backdrop" src="../assets/hero/waves.svg" alt="" width="1440" height="320" aria-hidden="true" />
+        <div class="container auth-stage">
+          <section class="auth-showcase" aria-label="Faculty Administration Portal overview">
+            <div class="auth-festival-lockup">
+              <span class="auth-festival-name">SARVAM <span>2027</span></span>
+              <span class="auth-festival-sub">Faculty Administration</span>
+            </div>
+            <h1 class="auth-showcase-title">
+              Admin
+              <span>Portal</span>
+            </h1>
+            <p class="auth-showcase-lead">
+              Authorized faculty sign-in for managing students, CSV provisioning, programmes, schedules, official results, certificates, and communications.
+            </p>
+          </section>
+
+          <section class="auth-card-wrap" aria-labelledby="admin-login-heading">
+            <div class="auth-card">
+              <div class="auth-card-top">
+                <a class="auth-back-link" href="../index.html">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" /></svg>
+                  <span>Return to Public Website</span>
+                </a>
+              </div>
+
+              <div class="auth-card-header">
+                <div class="auth-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" />
+                    <path d="m9 12 2 2 4-5" />
+                  </svg>
+                </div>
+                <h2 id="admin-login-heading" class="auth-card-title">Administrator Login</h2>
+                <p class="auth-card-subtitle">Sign in with your authorized faculty administrator email and password.</p>
+              </div>
+
+              <div class="auth-alert-slot" id="admin-login-alert" aria-live="polite"></div>
+
+              <form id="admin-login-form" class="auth-form" novalidate>
+                <div class="form-field">
+                  <label class="form-label" for="admin-email">Administrator Email</label>
+                  <div class="input-group">
+                    <img class="input-icon" src="../assets/icons/mail.svg" alt="" width="19" height="19" aria-hidden="true" />
+                    <input
+                      class="form-input"
+                      id="admin-email"
+                      name="email"
+                      type="email"
+                      autocomplete="username"
+                      placeholder="Enter authorized faculty email"
+                      aria-describedby="admin-email-error"
+                      required
+                    />
+                  </div>
+                  <p id="admin-email-error" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <div class="form-label-row">
+                    <label class="form-label" for="admin-password">Password</label>
+                    <button class="auth-text-link" id="admin-forgot-btn" type="button">Forgot Password?</button>
+                  </div>
+                  <div class="input-group">
+                    <img class="input-icon" src="../assets/icons/lock.svg" alt="" width="19" height="19" aria-hidden="true" />
+                    <input
+                      class="form-input form-input--has-toggle"
+                      id="admin-password"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="Enter administrator password"
+                      aria-describedby="admin-password-error"
+                      required
+                    />
+                    <button
+                      class="password-toggle"
+                      type="button"
+                      data-password-toggle="admin-password"
+                      data-field-name="administrator password"
+                      aria-label="Show administrator password"
+                      aria-pressed="false"
+                    ></button>
+                  </div>
+                  <p id="admin-password-error" class="field-error" role="alert"></p>
+                </div>
+
+                <button id="admin-login-submit" class="auth-submit-btn" type="submit">
+                  <span>Login</span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                </button>
+
+                <div class="auth-info-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" /><path d="m9 12 2 2 4-5" /></svg>
+                  <div>
+                    <strong>Authorized Faculty Only</strong>
+                    Public administrator registration is disabled. After backend credential validation, authorized faculty complete Supabase TOTP multi-factor verification before accessing administration controls.
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="auth-footer">
+        <div class="container auth-footer-inner">
+          <span>© 2027 SARVAM Arts Festival — Government Polytechnic College, Ezhukone.</span>
+          <div class="auth-footer-links">
+            <a href="../index.html">Return to Public Website</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="../js/pages/admin-login.js"></script>
+  </body>
+</html>

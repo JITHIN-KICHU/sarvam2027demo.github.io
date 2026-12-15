@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="attendance" data-admin-title="Attendance Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-kpi-grid admin-kpi-grid--3" aria-label="Attendance summary">
+        <article class="admin-kpi"><span class="admin-kpi-label">Registered Participants</span><strong class="admin-kpi-value" id="att-kpi-registered">0</strong></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Marked Present</span><strong class="admin-kpi-value" id="att-kpi-present">0</strong></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Marked Absent</span><strong class="admin-kpi-value" id="att-kpi-absent">0</strong></article>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Programme Attendance Sheet</h2>
+            <p class="admin-card-sub">Confirmed attendance contributes to participation certificate eligibility under approved festival rules.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--outline btn--sm" type="button" id="btn-att-mark-all-present">Mark Filtered Present</button>
+            <button class="btn btn--primary btn--sm" type="button" id="btn-att-save">Save Attendance</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-att-export">Export Attendance List</button>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <select class="admin-select" id="att-programme-select" aria-label="Select programme"><option value="">Select programme...</option></select>
+            <input class="admin-input" id="att-search" type="search" placeholder="Search registered participant..." aria-label="Search participant" />
+            <select class="admin-select" id="att-filter-dept" aria-label="Filter by department">
+              <option value="all">All Departments</option>
+              <option value="CHE">CHE</option>
+              <option value="EE">EE</option>
+              <option value="ME">ME</option>
+            </select>
+            <select class="admin-select" id="att-filter-mode" aria-label="Participation mode">
+              <option value="all">Individual &amp; Group</option>
+              <option value="individual">Individual</option>
+              <option value="group">Group Teams</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap" id="att-table-wrap" hidden>
+          <table class="admin-table" aria-label="Programme attendance sheet">
+            <thead>
+              <tr>
+                <th scope="col">PRN &amp; Student Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Entry / Team</th>
+                <th scope="col">Attendance Status</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="att-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-empty" id="att-empty-state">
+          <h3 class="admin-empty-title">No registered participants loaded</h3>
+          <p class="admin-empty-copy">Select a programme once backend registrations are active to mark Present/Absent status for individual students and group members.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

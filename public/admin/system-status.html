@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Status — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="system-status" data-admin-title="System Status" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Honest Service Monitors (Zero fictional healthy indicators; zero exposed credentials) -->
+      <section class="admin-kpi-grid" aria-label="Backend service connectivity status">
+        <article class="admin-kpi"><span class="admin-kpi-label">Supabase Connectivity</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Pending backend integration</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Database Usage</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">PostgreSQL metrics pending</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Storage Usage</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">Gallery &amp; private certificate buckets</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Realtime Connectivity</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Live Score channel pending</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Email Queue</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">0 pending jobs</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Brevo Quota</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Daily quota metrics pending</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Gemini Assistant Service</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Server-side public FAQ proxy pending</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Last Authorized Backup</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">No backend snapshot yet</span></article>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Recent System Errors</h2>
+            <p class="admin-card-sub">Secret keys, database URLs, and credentials are never exposed through the monitoring interface.</p>
+          </div>
+          <span class="admin-pill admin-pill--neutral">No telemetry connected</span>
+        </div>
+        <div class="admin-empty">
+          <h3 class="admin-empty-title">Live system telemetry unavailable</h3>
+          <p class="admin-empty-copy">Real service diagnostics will populate once Supabase, Brevo, and Gemini server-side functions are connected.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

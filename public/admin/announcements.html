@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Announcement Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="announcements" data-admin-title="Announcement Management" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <section class="admin-card" aria-labelledby="ann-create-heading">
+        <div class="admin-card-head">
+          <div>
+            <h2 id="ann-create-heading" class="admin-card-title">Create Official Announcement</h2>
+            <p class="admin-card-sub">Synchronizes with public festival announcements and targeted student notifications once connected.</p>
+          </div>
+        </div>
+        <form class="admin-form-grid" data-admin-form-pending="Announcement Publication" novalidate>
+          <div class="admin-field">
+            <label for="ann-title">Announcement Title</label>
+            <input class="admin-input" id="ann-title" type="text" placeholder="Enter official notice title" required />
+          </div>
+          <div class="admin-field">
+            <label for="ann-category">Category</label>
+            <select class="admin-select" id="ann-category">
+              <option value="general">General</option>
+              <option value="registration">Registration</option>
+              <option value="schedule">Schedule</option>
+              <option value="results">Results</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="ann-priority">Priority</label>
+            <select class="admin-select" id="ann-priority">
+              <option value="normal">Normal</option>
+              <option value="important">Important</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="ann-audience">Target Audience</label>
+            <select class="admin-select" id="ann-audience">
+              <option value="public">Public Website &amp; All Students</option>
+              <option value="students">Registered Students Only</option>
+              <option value="che">CHE Department</option>
+              <option value="ee">EE Department</option>
+              <option value="me">ME Department</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="ann-schedule">Schedule Publication (Optional)</label>
+            <input class="admin-input" id="ann-schedule" type="datetime-local" />
+          </div>
+          <div class="admin-field">
+            <label for="ann-status">Status</label>
+            <select class="admin-select" id="ann-status">
+              <option value="draft">Draft</option>
+              <option value="publish">Publish Immediately</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--full">
+            <label for="ann-message">Announcement Message</label>
+            <textarea class="admin-textarea" id="ann-message" placeholder="Write the official college circular or stage announcement..."></textarea>
+          </div>
+          <div class="admin-actions-bar admin-field--full">
+            <button class="btn btn--primary btn--sm" type="submit">Save / Publish Announcement</button>
+            <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Unpublish Announcement">Unpublish</button>
+            <button class="btn btn--danger-outline btn--sm" type="button" data-admin-pending="Delete Announcement">Delete</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><h2 class="admin-card-title">Published &amp; Draft Announcements</h2><span class="admin-pill admin-pill--neutral">0 notices</span></div>
+        <div class="admin-empty">
+          <h3 class="admin-empty-title">No announcements created yet</h3>
+          <p class="admin-empty-copy">Draft, scheduled, and published notices will appear here with Edit, Unpublish, and Delete controls after backend integration.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

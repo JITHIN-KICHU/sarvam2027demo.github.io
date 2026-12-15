@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Management — SARVAM 2027 | Faculty Administration</title>
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-page" data-admin-page="email" data-admin-title="Email Management (Brevo)" data-disable-assistant="true">
+    <main id="admin-main" class="admin-main">
+      <!-- Brevo Quota & Queue KPIs (Genuine Provider Telemetry) -->
+      <section class="admin-kpi-grid" aria-label="Email delivery metrics">
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Brevo Service</span>
+          <strong class="admin-kpi-value" id="email-kpi-service" style="font-size:1.1rem;">Checking...</strong>
+          <span class="admin-kpi-note" id="email-kpi-sender">Email only — no SMS</span>
+        </article>
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Available Email Quota</span>
+          <strong class="admin-kpi-value" id="email-kpi-quota" style="font-size:1.1rem;">Unavailable</strong>
+          <span class="admin-kpi-note" id="email-kpi-quota-note">Security emails prioritized first</span>
+        </article>
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Pending / Accepted / Delivered</span>
+          <strong class="admin-kpi-value" id="email-kpi-queue">0 · 0 · 0</strong>
+          <span class="admin-kpi-note" id="email-kpi-queue-note">Provider acceptance separated from delivery</span>
+        </article>
+        <article class="admin-kpi">
+          <span class="admin-kpi-label">Retryable / Failed</span>
+          <strong class="admin-kpi-value" id="email-kpi-failed">0 · 0</strong>
+          <span class="admin-kpi-note" id="email-kpi-failed-note">Automatic exponential backoff retries</span>
+        </article>
+      </section>
+
+      <!-- Mandatory vs Optional Email Policies + Emergency Pause -->
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2 class="admin-card-title">Mandatory Automated Emails</h2>
+              <p class="admin-card-sub">Always prioritized; never disabled by optional pause.</p>
+            </div>
+            <span class="admin-pill admin-pill--ok">Priority Reserved</span>
+          </div>
+          <ul style="display:flex;flex-direction:column;gap:8px;font-size:0.86rem;color:var(--color-text);">
+            <li>• First-time activation OTP &amp; Password recovery (Priority 1)</li>
+            <li>• Password reset &amp; change confirmations (Priority 2)</li>
+            <li>• Published certificates — portal link only (Priority 3)</li>
+            <li>• Published competition results — eligible recipients (Priority 4)</li>
+          </ul>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2 class="admin-card-title">Optional Emails &amp; Emergency Pause</h2>
+              <p class="admin-card-sub">Control optional festival emails while preserving security-email delivery.</p>
+            </div>
+          </div>
+          <form id="admin-email-policy-form" class="admin-form-grid" novalidate>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="opt-email-reg" checked /> Registration confirmation</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="opt-email-sched" checked /> Schedule changes &amp; cancellations</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="opt-email-ann" /> General announcements</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:#8D2948;font-weight:600;"><input type="checkbox" id="opt-email-pause" /> Emergency pause non-essential emails</label>
+            <div class="admin-actions-bar admin-field--full">
+              <button class="btn btn--primary btn--sm" type="submit" id="btn-save-email-policy">Save Email Policy</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Template Editor & Live Safe Preview -->
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Email Template Editor &amp; Branded Preview</h2>
+            <p class="admin-card-sub">All dynamic variables are escaped server-side; scripts and unsafe HTML are blocked.</p>
+          </div>
+        </div>
+        <div class="admin-grid-2">
+          <form id="admin-email-template-form" class="admin-form-grid" novalidate>
+            <div class="admin-field admin-field--full">
+              <label for="email-tpl-type">Template Category</label>
+              <select class="admin-select" id="email-tpl-type">
+                <option value="results_publication">Published Competition Results (Mandatory)</option>
+                <option value="certificate_publication">Published Certificates (Mandatory)</option>
+                <option value="registration_confirmation">Registration Confirmation (Optional)</option>
+                <option value="schedule_update">Schedule Change Alert (Optional)</option>
+                <option value="programme_cancellation">Programme Cancellation (Optional)</option>
+                <option value="announcement_notice">General Announcement (Optional)</option>
+              </select>
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="email-tpl-subject">Subject Line</label>
+              <input class="admin-input" id="email-tpl-subject" type="text" value="SARVAM 2027 — Official Festival Update" />
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="email-tpl-body">Plain Text / Safe Body Template</label>
+              <textarea class="admin-textarea" id="email-tpl-body">Dear {{student_name}}, official SARVAM 2027 updates from Government Polytechnic College, Ezhukone are available in your student portal.</textarea>
+            </div>
+            <div class="admin-actions-bar admin-field--full">
+              <button class="btn btn--primary btn--sm" type="submit" id="btn-save-email-tpl">Save Template</button>
+            </div>
+          </form>
+
+          <div style="padding:18px;border-radius:16px;background:var(--color-porcelain);border:1px solid var(--color-border-soft);">
+            <p style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-text-muted);margin-bottom:6px;">Live Safe Template Preview</p>
+            <p id="email-preview-subject" style="font-weight:700;color:var(--color-deep);margin-bottom:10px;"></p>
+            <p id="email-preview-body" style="font-size:0.86rem;color:var(--color-text);white-space:pre-wrap;line-height:1.6;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Durable Email Queue & Delivery Telemetry -->
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2 class="admin-card-title">Durable Email Queue &amp; Delivery History</h2>
+            <p class="admin-card-sub">Processes controlled atomic batches (max 10) with idempotency protection and webhook delivery confirmation.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-process-email-batch">Process Next Queue Batch</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-retry-failed-emails">Retry Failed Emails</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap" id="email-queue-table-wrap" hidden>
+          <table class="admin-table" aria-label="Brevo transactional email queue">
+            <thead>
+              <tr>
+                <th scope="col">Recipient</th>
+                <th scope="col">Category &amp; Priority</th>
+                <th scope="col">Delivery State</th>
+                <th scope="col">Attempts</th>
+                <th scope="col">Provider Msg / Error</th>
+              </tr>
+            </thead>
+            <tbody id="email-queue-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-empty" id="email-queue-empty">
+          <h3 class="admin-empty-title">No email queue records</h3>
+          <p class="admin-empty-copy">Queued, provider-accepted, confirmed-delivered, and failed Brevo jobs appear here automatically. Security email contents/OTPs are never stored in plain logs.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/pages/admin-modules.js"></script>
+  </body>
+</html>

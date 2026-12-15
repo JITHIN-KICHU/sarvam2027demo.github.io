@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>My Participation — SARVAM 2027 | Student Portal</title>
+    <meta
+      name="description"
+      content="Track your SARVAM 2027 individual and group programme registrations, approval status, timings, and venue details."
+    />
+    <meta name="theme-color" content="#8D2948" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/branding/app-icon-180.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/student-portal.css" />
+    <link rel="stylesheet" href="../css/ai-assistant.css" />
+  </head>
+  <body class="student-portal">
+    <a class="skip-link" href="#main-content">Skip to participation records</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Return to SARVAM 2027 public website">
+          <img class="brand-mark" src="../assets/branding/app-icon.svg" alt="SARVAM 2027 emblem" width="42" height="42" />
+          <span class="brand-text">
+            <span class="brand-name">Government Polytechnic College</span>
+            <span class="brand-location">Ezhukone</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Public website navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../events.html">Events</a>
+          <a class="nav-link" href="../live-score.html">Live Score</a>
+          <a class="nav-link" href="../results.html">Results</a>
+          <a class="nav-link" href="../gallery.html">Gallery</a>
+          <a class="nav-link" href="../about.html">About</a>
+        </nav>
+
+        <div class="portal-header-tools">
+          <a class="portal-bell-btn" href="notifications.html" aria-label="Student notifications">
+            <img src="../assets/icons/bell.svg" alt="" width="20" height="20" />
+            <span class="portal-bell-badge" data-unread-badge data-count="0">0</span>
+          </a>
+          <a class="portal-user-pill" href="profile.html" aria-label="Open Student Profile">
+            <span class="portal-avatar" data-student-initials aria-hidden="true">SP</span>
+            <span class="portal-user-meta">
+              <span class="portal-user-name" data-student-name>Student Account</span>
+              <span class="portal-user-sub" data-student-dept-sem>Authentication Pending</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="mobile-header-actions">
+          <a class="icon-btn" href="notifications.html" aria-label="Student notifications">
+            <img src="../assets/icons/bell.svg" alt="" width="21" height="21" />
+          </a>
+          <button class="icon-btn" id="mobile-menu-btn" type="button" aria-label="Open student portal menu" aria-controls="mobile-drawer" aria-expanded="false">
+            <img src="../assets/icons/menu.svg" alt="" width="21" height="21" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Student portal navigation" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="drawer-title">Student Portal</span>
+        <button class="icon-btn" id="mobile-drawer-close" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Student portal pages">
+        <a class="drawer-link" href="dashboard.html"><span>Dashboard</span></a>
+        <a class="drawer-link" href="programmes.html"><span>Available Programmes</span></a>
+        <a class="drawer-link drawer-link--active" href="participation.html" aria-current="page"><span>My Participation</span></a>
+        <a class="drawer-link" href="schedule.html"><span>My Schedule</span></a>
+        <a class="drawer-link" href="scores.html"><span>My Scores</span></a>
+        <a class="drawer-link" href="certificates.html"><span>My Certificates</span></a>
+        <a class="drawer-link" href="notifications.html"><span>Notifications</span></a>
+        <a class="drawer-link" href="profile.html"><span>Profile</span></a>
+      </nav>
+      <div class="drawer-divider"></div>
+      <div class="drawer-portals">
+        <a class="btn btn--outline" href="../index.html">Return to Public Website</a>
+        <button class="btn btn--primary" type="button" data-portal-logout>Logout</button>
+      </div>
+    </aside>
+
+    <section class="portal-banner" aria-label="My Participation header">
+      <div class="container portal-banner-inner">
+        <div>
+          <div class="portal-banner-kicker">
+            <span class="portal-kicker-name">SARVAM <span>2027</span></span>
+            <span class="portal-kicker-sub">Arts Festival</span>
+          </div>
+          <h1 class="portal-banner-title">My Participation</h1>
+          <p class="portal-banner-sub">
+            Your individual and group programme registrations, verification status, timings, and venue details.
+          </p>
+        </div>
+        <div class="portal-banner-art" aria-hidden="true">
+          <img src="../assets/banners/events.webp" alt="" width="470" height="138" />
+        </div>
+      </div>
+    </section>
+
+    <div class="portal-shell">
+      <div class="container portal-layout">
+        <aside class="portal-sidebar" aria-label="Student portal sidebar">
+          <nav class="sidebar-nav">
+            <a class="sidebar-link" href="dashboard.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+              <span>Dashboard</span>
+            </a>
+            <a class="sidebar-link" href="programmes.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M8 2v4M16 2v4M3 10h18" /></svg>
+              <span>Programmes</span>
+            </a>
+            <a class="sidebar-link sidebar-link--active" href="participation.html" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /></svg>
+              <span>My Participation</span>
+            </a>
+            <a class="sidebar-link" href="schedule.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              <span>My Schedule</span>
+            </a>
+            <a class="sidebar-link" href="scores.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6" /></svg>
+              <span>My Scores</span>
+            </a>
+            <a class="sidebar-link" href="certificates.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7 21l5-2.5L17 21l-2-7.5" /></svg>
+              <span>My Certificates</span>
+            </a>
+            <a class="sidebar-link" href="notifications.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.73 21a2 2 0 0 1-3.46 0" /></svg>
+              <span>Notifications</span>
+              <span class="sidebar-badge" data-unread-badge data-count="0">0</span>
+            </a>
+            <a class="sidebar-link" href="profile.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg>
+              <span>Profile</span>
+            </a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <a class="sidebar-link" href="../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+            <span>Public Website</span>
+          </a>
+          <button class="sidebar-link sidebar-action-btn" type="button" data-portal-logout>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+            <span>Logout</span>
+          </button>
+        </aside>
+
+        <main id="main-content" class="portal-content">
+          <div class="portal-session-banner" role="status">
+            <div class="portal-session-copy">
+              <span class="portal-session-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                </svg>
+              </span>
+              <div>
+                <p class="portal-session-title">Authenticated Student Session Required</p>
+                <p class="portal-session-text">
+                  Personal registration records and status transitions (Pending Approval, Approved, Rejected, Registered, Participated, Completed, Cancelled) are controlled by backend business rules.
+                </p>
+              </div>
+            </div>
+            <a class="btn btn--primary btn--sm" href="login.html">Student Login</a>
+          </div>
+
+          <section class="portal-card" aria-label="Filter participation by status">
+            <div class="portal-toolbar">
+              <div class="portal-chips" id="participation-status-chips" role="group" aria-label="Status filters"></div>
+              <span class="status-pill status-pill--completed">Festival: SARVAM 2027</span>
+            </div>
+            <div class="status-legend" aria-label="Supported participation status states">
+              <span class="status-legend-label">Status states:</span>
+              <span class="status-pill status-pill--pending">Pending Approval</span>
+              <span class="status-pill status-pill--approved">Approved</span>
+              <span class="status-pill status-pill--rejected">Rejected</span>
+              <span class="status-pill status-pill--registered">Registered</span>
+              <span class="status-pill status-pill--participated">Participated</span>
+              <span class="status-pill status-pill--completed">Completed</span>
+              <span class="status-pill status-pill--cancelled">Cancelled</span>
+            </div>
+          </section>
+
+          <section class="portal-card" aria-labelledby="participation-list-heading">
+            <div class="portal-card-head">
+              <h2 id="participation-list-heading" class="portal-card-title">Registered Programmes</h2>
+              <span class="status-pill status-pill--completed" id="participation-count">0 records</span>
+            </div>
+            <div id="participation-records-container"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <nav class="mobile-bottom-nav" aria-label="Student mobile navigation">
+      <a class="bottom-nav-item" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav-item" href="programmes.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M8 2v4M16 2v4M3 10h18" /></svg>
+        <span>Events</span>
+      </a>
+      <a class="bottom-nav-item" href="scores.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6" /></svg>
+        <span>Scores</span>
+      </a>
+      <a class="bottom-nav-item" href="certificates.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7 21l5-2.5L17 21l-2-7.5" /></svg>
+        <span>Certificates</span>
+      </a>
+      <a class="bottom-nav-item" href="profile.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <div class="modal-backdrop" id="status-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="status-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow" id="status-modal-eyebrow">SARVAM 2027</span>
+            <h2 class="modal-title" id="status-modal-title">Information</h2>
+          </div>
+          <button class="icon-btn" id="status-modal-close" type="button" aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <p class="modal-body" id="status-modal-body"></p>
+        <div class="modal-actions">
+          <button class="btn btn--primary" id="status-modal-dismiss" type="button">Understood</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../js/pages/student-participation.js"></script>
+  </body>
+</html>

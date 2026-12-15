@@ -1,0 +1,18 @@
+# Exclude private backend migrations, internal docs, CSVs, and reference archives from Vercel deployment
+.env
+.env.*
+.git
+.gitignore
+docs/
+supabase/
+design-references/
+secrets/
+*.csv
+*.sql
+*.pem
+*.key
+*.zip
+*.pdf
+*.tmp
+*.log
+README.md

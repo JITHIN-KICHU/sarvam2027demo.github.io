@@ -1,0 +1,66 @@
+/* ==========================================================================
+   SARVAM 2027 — Design Tokens
+   Government Polytechnic College, Ezhukone
+   ========================================================================== */
+
+/*
+ * Local WOFF2 Font Integration Hook:
+ * Local Playfair Display and Poppins WOFF2 binaries were not bundled in the
+ * Phase 01 asset pack. Once supplied under public/assets/fonts/, declare
+ * @font-face rules here and remove the external Google Fonts <link> in HTML.
+ */
+
+:root {
+  /* Approved Colour Palette */
+  --color-primary: #8D2948;
+  --color-deep: #651D34;
+  --color-rose: #D5B6BF;
+  --color-blush: #F0E4E5;
+  --color-porcelain: #FCF8F5;
+  --color-white: #FFFFFF;
+  --color-text: #291F25;
+
+  /* Derived Neutral & Semantic Tones (strictly within the approved palette family) */
+  --color-text-muted: #5F5058;
+  --color-text-subtle: #6E6269;
+  --color-surface-soft: #F7EFF0;
+  --color-border-soft: rgba(141, 41, 72, 0.14);
+  --color-border-strong: rgba(141, 41, 72, 0.34);
+
+  /* Typography — Playfair Display & Poppins ONLY */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Restrained Shadows */
+  --shadow-xs: 0 2px 8px rgba(101, 29, 52, 0.05);
+  --shadow-sm: 0 6px 20px rgba(101, 29, 52, 0.07);
+  --shadow-md: 0 12px 32px rgba(101, 29, 52, 0.10);
+  --shadow-nav: 0 -4px 20px rgba(101, 29, 52, 0.08);
+
+  /* Spacing & Layout */
+  --container-max: 1580px;
+  --header-height-desktop: 72px;
+  --header-height-mobile: 64px;
+  --bottom-nav-height: 70px;
+
+  /* Motion System Tokens — smooth, minimal, controlled native transitions */
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-interactive: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+  --duration-modal: 280ms;
+  --duration-chat: 300ms;
+  --duration-reveal: 460ms;
+  --duration-slow: 580ms;
+  --motion-distance-sm: 10px;
+  --motion-distance-md: 16px;
+  --motion-distance-lg: 20px;
+}
