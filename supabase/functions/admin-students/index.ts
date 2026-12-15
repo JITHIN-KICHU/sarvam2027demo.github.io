@@ -117,11 +117,14 @@ async function requireMfaVerifiedAdmin(
     .maybeSingle();
 
   if (profErr) {
+    const isPermErr = String((profErr as { code?: string })?.code || '') === '42501';
     return {
       admin: null,
       errorResponse: jsonResponse(req, 503, {
-        code: 'DATABASE_UNAVAILABLE',
-        message: 'Administrator role registry is not initialized on the database yet.',
+        code: isPermErr ? 'DATABASE_PERMISSION_ERROR' : 'DATABASE_UNAVAILABLE',
+        message: isPermErr
+          ? 'Database service_role grants are missing for administrator verification. Apply Migration 17 explicit grants.'
+          : 'Administrator role registry is not initialized on the database yet.',
       }),
     };
   }
@@ -277,7 +280,12 @@ async function runWithConcurrency<T, R>(
 
 /**
  * Calls `auth.admin.createUser` with exponential backoff on transient 429 / 5xx responses.
- * NEVER sends emails (`email_confirm: false`).
+ * NEVER sends emails (`auth.admin.createUser` never dispatches confirmation emails).
+ * Sets `email_confirm: true` so server-side `auth-service` can validate the student's
+ * initial temporary password via `signInWithPassword` even when `mailer_autoconfirm = false`;
+ * actual email ownership and private data isolation remain strictly enforced by
+ * `student_profiles.account_status = 'pending_activation'`, `activation_status = 'unverified'`,
+ * mandatory Brevo OTP + personal password activation, and RLS `current_activated_student_id()`.
  */
 async function createAuthUserWithBackoff(
   // deno-lint-ignore no-explicit-any
@@ -297,7 +305,7 @@ async function createAuthUserWithBackoff(
     const { data, error } = await adminClient.auth.admin.createUser({
       email,
       password: initialTempPassword,
-      email_confirm: false,
+      email_confirm: true,
       app_metadata: {
         sarvam_role: 'student',
         ...ownershipMarker,
@@ -741,9 +749,12 @@ Deno.serve(async (req: Request) => {
       .range(from, to);
 
     if (error) {
+      const isPermErr = String((error as { code?: string })?.code || '') === '42501';
       return jsonResponse(req, 503, {
-        code: 'DATABASE_UNAVAILABLE',
-        message: 'Unable to query student directory.',
+        code: isPermErr ? 'DATABASE_PERMISSION_ERROR' : 'DATABASE_UNAVAILABLE',
+        message: isPermErr
+          ? 'Database service_role grants are missing for the student directory. Apply Migration 17 explicit grants.'
+          : 'Unable to query student directory.',
       });
     }
 
@@ -1577,9 +1588,22 @@ Deno.serve(async (req: Request) => {
         'provisioned_single_marker',
         markerVal
       );
-      return jsonResponse(req, 409, {
+      const pgCode = String((insertErr as { code?: string })?.code || '');
+      if (pgCode === '23505') {
+        return jsonResponse(req, 409, {
+          code: 'DUPLICATE_RECORD',
+          message: 'A student with this PRN or email already exists. Temporary Auth identity was rolled back safely.',
+        });
+      }
+      if (pgCode === '42501') {
+        return jsonResponse(req, 503, {
+          code: 'DATABASE_PERMISSION_ERROR',
+          message: 'Database permissions for student provisioning are missing. Temporary Auth identity was rolled back safely.',
+        });
+      }
+      return jsonResponse(req, 500, {
         code: 'PROFILE_CREATE_FAILED',
-        message: 'Could not save student profile (duplicate PRN or email conflict). Orphaned Auth identity was rolled back safely.',
+        message: 'Could not save student profile due to a database validation or connectivity error. Temporary Auth identity was rolled back safely.',
       });
     }
 
@@ -1666,7 +1690,7 @@ Deno.serve(async (req: Request) => {
       if (current.auth_user_id) {
         const { error: authUpdErr } = await adminClient.auth.admin.updateUserById(current.auth_user_id, {
           email: check.email,
-          email_confirm: false,
+          email_confirm: true,
         });
         if (authUpdErr) {
           return jsonResponse(req, 409, {

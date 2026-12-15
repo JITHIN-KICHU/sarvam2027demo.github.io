@@ -21,10 +21,10 @@
         <div class="admin-card-head">
           <div>
             <h2 class="admin-card-title">Festival Configuration</h2>
-            <p class="admin-card-sub">All festival metadata will be controlled from Supabase after integration. API keys and database passwords are never editable from frontend settings.</p>
+            <p class="admin-card-sub">Controlled via MFA-authenticated Supabase updates. API keys and database passwords are never editable from frontend settings.</p>
           </div>
         </div>
-        <form class="admin-form-grid" data-admin-form-pending="Festival Configuration Save" novalidate>
+        <form id="admin-festival-settings-form" class="admin-form-grid" novalidate>
           <div class="admin-field">
             <label for="set-festival-name">Festival Name</label>
             <input class="admin-input" id="set-festival-name" type="text" value="SARVAM 2027" />
@@ -73,7 +73,7 @@
       <div class="admin-grid-2">
         <section class="admin-card">
           <div class="admin-card-head"><h2 class="admin-card-title">Certificate &amp; Email Preferences</h2></div>
-          <form class="admin-form-grid" data-admin-form-pending="Certificate & Email Preferences Save" novalidate>
+          <form id="admin-operational-settings-form" class="admin-form-grid" novalidate>
             <div class="admin-field admin-field--full">
               <label for="set-cert-mode">Certificate Eligibility Rule</label>
               <select class="admin-select" id="set-cert-mode">
@@ -81,9 +81,9 @@
                 <option value="winners">Published Winners + Verified Participants</option>
               </select>
             </div>
-            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;"><input type="checkbox" checked /> Enable optional registration confirmation emails</label>
-            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;"><input type="checkbox" checked /> Enable optional schedule update emails</label>
-            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#8D2948;font-weight:600;"><input type="checkbox" /> Emergency operational pause: freeze public registrations &amp; non-essential emails (security remains enforced)</label>
+            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;"><input type="checkbox" id="set-opt-email-reg" checked /> Enable optional registration confirmation emails</label>
+            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;"><input type="checkbox" id="set-opt-email-sched" checked /> Enable optional schedule update emails</label>
+            <label class="admin-field--full" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#8D2948;font-weight:600;"><input type="checkbox" id="set-emergency-pause" /> Emergency operational pause: freeze non-essential emails (security remains enforced)</label>
             <div class="admin-actions-bar admin-field--full"><button class="btn btn--primary btn--sm" type="submit">Save Operational Settings</button></div>
           </form>
         </section>
@@ -95,7 +95,7 @@
           </p>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <a class="btn btn--outline btn--sm" href="mfa.html">Manage Administrator MFA (TOTP)</a>
-            <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Administrator Password Change">Change Administrator Password</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-admin-change-pw">Change Administrator Password</button>
           </div>
         </section>
       </div>

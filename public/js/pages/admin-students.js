@@ -118,7 +118,7 @@ function showFeedback(slot, text, isError) {
 }
 
 async function initAdminStudentsPage() {
-  const { modal } = initAdminShell({ activeId: 'students', pageTitle: 'Student Management' });
+  const { modal, ready } = initAdminShell({ activeId: 'students', pageTitle: 'Student Management' });
   const $ = (id) => document.getElementById(id);
 
   // -------------------------------------------------------------------------
@@ -201,14 +201,19 @@ async function initAdminStudentsPage() {
 
   async function loadStudents() {
     if (!tbody) return;
+    const emptyTitle = emptyState?.querySelector('.admin-empty-title');
+    const copy = $('students-empty-copy');
     const res = await callAdminStudents('list-students', { page: state.page, pageSize: PAGE_SIZE, ...currentFilters() });
     if (!res.ok) {
       state.rows = [];
       state.totalCount = 0;
       renderRows();
-      const copy = $('students-empty-copy');
-      if (copy) copy.textContent = `Student directory unavailable: ${res.message}`;
+      if (emptyTitle) emptyTitle.textContent = 'Student directory unavailable';
+      if (copy) copy.textContent = res.message || 'Unable to load student records from the backend service.';
       if (countBadge) countBadge.textContent = 'Unavailable';
+      if (pageInfo) pageInfo.textContent = 'Student directory unavailable';
+      if (prevPageBtn) prevPageBtn.disabled = true;
+      if (nextPageBtn) nextPageBtn.disabled = true;
       return;
     }
     state.rows = res.data.students || [];
@@ -218,7 +223,7 @@ async function initAdminStudentsPage() {
     if (pageInfo) pageInfo.textContent = `Showing ${state.rows.length} of ${state.totalCount} students (Page ${state.page} of ${totalPages})`;
     if (prevPageBtn) prevPageBtn.disabled = state.page <= 1;
     if (nextPageBtn) nextPageBtn.disabled = state.page >= totalPages;
-    const copy = $('students-empty-copy');
+    if (emptyTitle) emptyTitle.textContent = 'No student records provisioned yet';
     if (copy) copy.textContent = 'No student records match the current filters.';
     renderRows();
   }
@@ -289,6 +294,7 @@ async function initAdminStudentsPage() {
   $('btn-add-student')?.addEventListener('click', (e) => {
     const trigger = e.currentTarget;
     const { form, feedback, collect } = buildStudentForm('add');
+    let submitting = false;
     modal.open(
       {
         eyebrowText: 'Student Provisioning',
@@ -301,14 +307,23 @@ async function initAdminStudentsPage() {
             label: 'Provision Student',
             variant: 'primary',
             onClick: async (close) => {
+              if (submitting) return;
               const v = collect();
               if (!v) return;
+              submitting = true;
               showFeedback(feedback, 'Provisioning on the server...', false);
-              const res = await callAdminStudents('add-student', v);
-              if (!res.ok) return showFeedback(feedback, res.message, true);
-              close();
-              await loadStudents();
-              resultModal('Student provisioned', `Account for ${res.data.student.prn} created in Pending Activation state. No email was sent; the student activates via PRN + email OTP.`, trigger);
+              try {
+                const res = await callAdminStudents('add-student', v);
+                if (!res.ok) {
+                  showFeedback(feedback, res.message, true);
+                  return;
+                }
+                close();
+                await loadStudents();
+                resultModal('Student provisioned', `Account for ${res.data.student.prn} created in Pending Activation state. No email was sent; the student activates via PRN + email OTP.`, trigger);
+              } finally {
+                submitting = false;
+              }
             },
           },
         ],
@@ -324,6 +339,7 @@ async function initAdminStudentsPage() {
     const res = await callAdminStudents('get-student', { studentId: id });
     if (!res.ok) return resultModal('Unable to load student', res.message, trigger);
     const { form, feedback, collect } = buildStudentForm('edit', res.data.student);
+    let submitting = false;
     modal.open(
       {
         eyebrowText: 'Student Record Update',
@@ -336,20 +352,29 @@ async function initAdminStudentsPage() {
             label: 'Save Changes',
             variant: 'primary',
             onClick: async (close) => {
+              if (submitting) return;
               const v = collect();
               if (!v) return;
+              submitting = true;
               showFeedback(feedback, 'Saving...', false);
-              const r = await callAdminStudents('edit-student', { studentId: id, ...v });
-              if (!r.ok) return showFeedback(feedback, r.message, true);
-              close();
-              await loadStudents();
-              resultModal(
-                'Student updated',
-                r.data.emailReverificationRequired
-                  ? 'Email changed. Sessions were revoked and the student must verify the new address again through first-time activation.'
-                  : 'Student record updated.',
-                trigger
-              );
+              try {
+                const r = await callAdminStudents('edit-student', { studentId: id, ...v });
+                if (!r.ok) {
+                  showFeedback(feedback, r.message, true);
+                  return;
+                }
+                close();
+                await loadStudents();
+                resultModal(
+                  'Student updated',
+                  r.data.emailReverificationRequired
+                    ? 'Email changed. Sessions were revoked and the student must verify the new address again through first-time activation.'
+                    : 'Student record updated.',
+                  trigger
+                );
+              } finally {
+                submitting = false;
+              }
             },
           },
         ],
@@ -760,6 +785,8 @@ async function initAdminStudentsPage() {
   }
   $('btn-refresh-jobs')?.addEventListener('click', loadJobs);
 
+  const isAuthorized = await ready;
+  if (!isAuthorized) return;
   await Promise.all([loadStudents(), loadJobs()]);
 }
 

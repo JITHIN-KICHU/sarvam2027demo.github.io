@@ -20,10 +20,11 @@
         <div class="admin-card-head">
           <div>
             <h2 id="ann-create-heading" class="admin-card-title">Create Official Announcement</h2>
-            <p class="admin-card-sub">Synchronizes with public festival announcements and targeted student notifications once connected.</p>
+            <p class="admin-card-sub">Published public notices automatically synchronize with the SARVAM 2027 homepage and Announcements page.</p>
           </div>
         </div>
-        <form class="admin-form-grid" data-admin-form-pending="Announcement Publication" novalidate>
+        <form id="admin-announcement-form" class="admin-form-grid" novalidate>
+          <input type="hidden" id="ann-edit-id" value="" />
           <div class="admin-field">
             <label for="ann-title">Announcement Title</label>
             <input class="admin-input" id="ann-title" type="text" placeholder="Enter official notice title" required />
@@ -72,17 +73,30 @@
           </div>
           <div class="admin-actions-bar admin-field--full">
             <button class="btn btn--primary btn--sm" type="submit">Save / Publish Announcement</button>
-            <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Unpublish Announcement">Unpublish</button>
-            <button class="btn btn--danger-outline btn--sm" type="button" data-admin-pending="Delete Announcement">Delete</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-ann-reset">Clear Form</button>
           </div>
         </form>
       </section>
 
       <section class="admin-card">
-        <div class="admin-card-head"><h2 class="admin-card-title">Published &amp; Draft Announcements</h2><span class="admin-pill admin-pill--neutral">0 notices</span></div>
-        <div class="admin-empty">
+        <div class="admin-card-head"><h2 class="admin-card-title">Published &amp; Draft Announcements</h2><span class="admin-pill admin-pill--neutral" id="ann-count-pill">0 notices</span></div>
+        <div class="admin-table-wrap" id="ann-table-wrap" hidden>
+          <table class="admin-table" aria-label="Festival announcements">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Scope</th>
+                <th scope="col">Status</th>
+                <th scope="col">Updated (IST)</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ann-tbody"></tbody>
+          </table>
+        </div>
+        <div class="admin-empty" id="ann-empty">
           <h3 class="admin-empty-title">No announcements created yet</h3>
-          <p class="admin-empty-copy">Draft, scheduled, and published notices will appear here with Edit, Unpublish, and Delete controls after backend integration.</p>
+          <p class="admin-empty-copy">Draft, scheduled, and published notices will appear here with Edit, Publish/Unpublish, and Delete controls.</p>
         </div>
       </section>
     </main>

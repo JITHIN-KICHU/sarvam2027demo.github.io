@@ -245,6 +245,17 @@ export async function signOutCurrentSession(scope = 'local') {
   }
 }
 
+const EDGE_SERVICE_LABELS = Object.freeze({
+  'auth-service': 'authentication service',
+  'admin-students': 'student management service',
+  'admin-festival': 'programme management service',
+  'admin-results': 'results & scoring service',
+  'admin-certificates': 'certificate service',
+  'admin-email': 'email automation service',
+  'admin-content': 'content management service',
+  'ai-assistant': 'AI assistant service',
+});
+
 /**
  * Invokes a Supabase Edge Function using browser-safe `SUPABASE_PUBLISHABLE_KEY`
  * and optional caller JWT (`accessToken`), returning structured status & error metadata.
@@ -256,6 +267,7 @@ export async function signOutCurrentSession(scope = 'local') {
  */
 export async function invokeEdgeFunction(functionName, payload, options = {}) {
   const { url, publishableKey } = resolvePublicSupabaseConfig();
+  const serviceLabel = EDGE_SERVICE_LABELS[functionName] || `${functionName} service`;
 
   if (isForbiddenPrivilegedKey(publishableKey)) {
     return {
@@ -311,7 +323,7 @@ export async function invokeEdgeFunction(functionName, payload, options = {}) {
         status: 404,
         code: 'EDGE_FUNCTION_NOT_DEPLOYED',
         message:
-          `The authentication Edge Function (${functionName}) is not deployed to the remote Supabase project yet. Deploy supabase/functions/${functionName} to enable server-side authentication.`,
+          `The ${serviceLabel} (${functionName}) is not deployed on Supabase yet. Deploy supabase/functions/${functionName} to enable this operation.`,
         data: null,
       };
     }
@@ -322,7 +334,7 @@ export async function invokeEdgeFunction(functionName, payload, options = {}) {
         status: res.status,
         code: String(json?.code || (res.status === 429 ? 'RATE_LIMITED' : 'SERVICE_ERROR')),
         message: String(
-          json?.message || 'The authentication request could not be completed. Please try again.'
+          json?.message || `The ${serviceLabel} could not complete this request. Please try again.`
         ),
         data: json,
       };
@@ -338,13 +350,35 @@ export async function invokeEdgeFunction(functionName, payload, options = {}) {
   } catch (err) {
     clearTimeout(timer);
     const isTimeout = err && typeof err === 'object' && err.name === 'AbortError';
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+
+    if (isTimeout) {
+      return {
+        ok: false,
+        status: 0,
+        code: 'REQUEST_TIMEOUT',
+        message: `The ${serviceLabel} took too long to respond. Please try again.`,
+        data: null,
+      };
+    }
+
+    if (isOffline) {
+      return {
+        ok: false,
+        status: 0,
+        code: 'NETWORK_OFFLINE',
+        message: 'Your browser appears to be offline. Reconnect to the internet and try again.',
+        data: null,
+      };
+    }
+
+    // Cross-origin preflight failures (e.g. OPTIONS 404 on undeployed Supabase Edge Functions)
+    // reject fetch() with TypeError before an HTTP status is exposed to JavaScript.
     return {
       ok: false,
       status: 0,
-      code: isTimeout ? 'REQUEST_TIMEOUT' : 'NETWORK_ERROR',
-      message: isTimeout
-        ? 'The authentication service took too long to respond. Please try again.'
-        : 'Unable to reach the authentication service. Check your internet connection and try again.',
+      code: 'EDGE_FUNCTION_UNREACHABLE',
+      message: `Unable to reach the ${serviceLabel} (${functionName}). Verify that the Supabase Edge Function is deployed and CORS is configured for this origin.`,
       data: null,
     };
   }

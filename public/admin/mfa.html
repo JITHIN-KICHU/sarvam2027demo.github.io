@@ -47,7 +47,7 @@
         </div>
       </header>
 
-      <main id="main-content" class="auth-main">
+      <main id="main-content" class="auth-main admin-mfa-main">
         <img class="auth-wave-backdrop" src="../assets/hero/waves.svg" alt="" width="1440" height="320" aria-hidden="true" />
         <div class="container auth-stage">
           <section class="auth-showcase">
@@ -57,33 +57,43 @@
             </div>
             <h1 class="auth-showcase-title">Two-Factor <span>Verification</span></h1>
             <p class="auth-showcase-lead">
-              Prepared for Supabase TOTP authenticator enrollment and six-digit challenge verification. No fake QR codes or verification results are generated in frontend-only mode.
+              Verify your administrator session using a six-digit code from your authenticator app before accessing the SARVAM 2027 Faculty Administration Dashboard.
             </p>
           </section>
 
           <section class="auth-card-wrap" aria-labelledby="mfa-heading">
-            <div class="auth-card">
-              <div class="auth-card-top">
-                <a class="auth-back-link" href="login.html">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" /></svg>
-                  <span>Back to Admin Login</span>
-                </a>
-              </div>
-
+            <div class="auth-card admin-mfa-card">
               <div class="auth-card-header">
                 <h2 id="mfa-heading" class="auth-card-title">Authenticator MFA</h2>
-                <p class="auth-card-subtitle">Enroll or verify with an authenticator app once Supabase TOTP is connected.</p>
+                <p id="admin-mfa-subtitle" class="auth-card-subtitle">Enter the 6-digit verification code from your authenticator app.</p>
               </div>
 
               <div class="auth-alert-slot" id="admin-mfa-gate" aria-live="polite"></div>
 
-              <!-- Authenticator Setup QR Code Container (no fake QR code generated) -->
-              <div class="mfa-qr-placeholder" id="admin-mfa-qr" aria-label="Authenticator QR code container">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8D2948" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM20 14v7M14 20h3" />
-                </svg>
-                <span>Supabase TOTP enrollment QR renders here after verified login</span>
-              </div>
+              <!-- State 1: First-Time TOTP Enrollment (shown ONLY during genuine Supabase MFA enrollment) -->
+              <section id="admin-mfa-enroll-panel" class="mfa-enroll-panel" aria-label="Authenticator QR enrollment" hidden>
+                <div id="admin-mfa-qr-slot" class="mfa-qr-frame"></div>
+                <code id="admin-mfa-secret-code" class="mfa-secret-code" hidden></code>
+                <p class="mfa-enroll-caption">
+                  Scan this QR code with Google Authenticator, Microsoft Authenticator, or Authy, then enter the 6-digit code below.
+                </p>
+              </section>
+
+              <!-- State 2: Returning Administrator Status Card (compact, full-width, auto-height; QR completely hidden) -->
+              <section id="admin-mfa-status-card" class="mfa-status-card" aria-label="Verified authenticator status" hidden>
+                <span class="mfa-status-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" />
+                    <path d="m9 12 2 2 4-5" />
+                  </svg>
+                </span>
+                <div class="mfa-status-body">
+                  <strong id="admin-mfa-status-title" class="mfa-status-title">Authenticator Enrolled</strong>
+                  <p id="admin-mfa-status-copy" class="mfa-status-copy">
+                    Open your authenticator app and enter the current 6-digit SARVAM 2027 code below.
+                  </p>
+                </div>
+              </section>
 
               <form id="admin-mfa-form" class="auth-form" novalidate>
                 <fieldset id="admin-mfa-fieldset" class="auth-form-fieldset" disabled aria-describedby="admin-mfa-gate">
@@ -103,11 +113,11 @@
                 </fieldset>
               </form>
 
-              <div class="auth-info-note" style="margin-top:16px;">
+              <div class="auth-info-note mfa-recovery-note">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4m0-4h.01" /></svg>
                 <div>
                   <strong>MFA Recovery Assistance</strong>
-                  If an authorized faculty member loses access to their authenticator device, MFA reset requires institutional super-administrator verification and audit logging.
+                  Lost authenticator access requires institutional administrator verification and an audit-logged reset.
                 </div>
               </div>
             </div>

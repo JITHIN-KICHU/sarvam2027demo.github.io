@@ -122,10 +122,22 @@ export async function dispatchSecurityEmail(input: BrevoDispatchInput): Promise<
     clearTimeout(timeoutId);
 
     let messageId: string | null = null;
+    let providerErrSummary = `Provider returned HTTP ${res.status}`;
     try {
       const body = await res.json();
       if (body && typeof body.messageId === 'string') {
         messageId = body.messageId;
+      }
+      if (!res.ok && body && typeof body === 'object') {
+        const errCode = typeof body.code === 'string' ? body.code : '';
+        const errMsg = typeof body.message === 'string' ? body.message : '';
+        const combined = [errCode, errMsg].filter(Boolean).join(': ').replace(/xkeysib-[^\s"']+/gi, '[REDACTED]');
+        if (combined) {
+          const shape = res.status === 401
+            ? ` [keyLen=${apiKey.length}, xkeysib=${apiKey.startsWith('xkeysib-')}, hasQuoteOrEq=${/["'=]/.test(apiKey)}]`
+            : '';
+          providerErrSummary = `HTTP ${res.status} (${combined.slice(0, 140)})${shape}`;
+        }
       }
     } catch {
       // Ignore non-JSON error bodies
@@ -142,7 +154,7 @@ export async function dispatchSecurityEmail(input: BrevoDispatchInput): Promise<
           delivery_status: isSuccess ? 'sent' : 'failed',
           delivered_at: isSuccess ? new Date().toISOString() : null,
           retry_count: 1,
-          last_error: isSuccess ? null : `Brevo HTTP ${res.status}`,
+          last_error: isSuccess ? null : providerErrSummary,
         })
         .eq('id', queueId);
 
@@ -153,7 +165,7 @@ export async function dispatchSecurityEmail(input: BrevoDispatchInput): Promise<
         provider_message_id: messageId,
         delivery_outcome: outcome,
         http_status: res.status,
-        error_summary: isSuccess ? null : `Provider returned HTTP ${res.status}`,
+        error_summary: isSuccess ? null : providerErrSummary,
       });
     }
 

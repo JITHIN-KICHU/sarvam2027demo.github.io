@@ -20,28 +20,28 @@
         <div class="admin-card-head">
           <div>
             <h2 id="gallery-upload-heading" class="admin-card-title">Upload Authorized Festival Media</h2>
-            <p class="admin-card-sub">Supports local photo previews (JPEG, PNG, WEBP up to 5 MB), approved video links, and album organization. No stock or AI-generated festival photos.</p>
+            <p class="admin-card-sub">Uploads photos (JPEG, PNG, WEBP up to 5 MB) to private Supabase Storage (`gallery-media`) or registers approved HTTPS video links. Draft photos stay hidden until published.</p>
           </div>
-          <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Create Gallery Album">+ Create Album</button>
+          <button class="btn btn--outline btn--sm" type="button" id="btn-gallery-create-album">+ Create Album</button>
         </div>
 
         <div id="gallery-upload-error" class="admin-danger-callout" hidden role="alert"></div>
 
         <form id="admin-gallery-form" class="admin-form-grid" novalidate>
           <div class="admin-field">
-            <label for="gallery-photo-input">Upload Photo (Local Preview)</label>
+            <label for="gallery-photo-input">Upload Photo (JPEG / PNG / WEBP)</label>
             <input class="admin-input" id="gallery-photo-input" type="file" accept="image/jpeg,image/png,image/webp" />
           </div>
           <div class="admin-field">
-            <label for="gallery-video-url">Or Approved Video Link (Optional)</label>
+            <label for="gallery-video-url">Or Approved Video Link (HTTPS Optional)</label>
             <input class="admin-input" id="gallery-video-url" type="url" placeholder="https://..." />
           </div>
           <div class="admin-field">
             <label for="gallery-title">Media Title</label>
-            <input class="admin-input" id="gallery-title" type="text" placeholder="Enter authorized media title" />
+            <input class="admin-input" id="gallery-title" type="text" placeholder="Enter authorized media title" required />
           </div>
           <div class="admin-field">
-            <label for="gallery-category">Category &amp; Associated Programme</label>
+            <label for="gallery-category">Category</label>
             <select class="admin-select" id="gallery-category">
               <option value="music">Music</option>
               <option value="dance">Dance</option>
@@ -52,23 +52,28 @@
             </select>
           </div>
           <div class="admin-field">
+            <label for="gallery-album">Album (Optional)</label>
+            <select class="admin-select" id="gallery-album"><option value="">No specific album</option></select>
+          </div>
+          <div class="admin-field">
             <label for="gallery-order">Display Order</label>
             <input class="admin-input" id="gallery-order" type="number" min="1" value="1" />
           </div>
-          <div class="admin-field">
-            <label for="gallery-desc">Description</label>
+          <div class="admin-field admin-field--full">
+            <label for="gallery-desc">Caption / Description</label>
             <input class="admin-input" id="gallery-desc" type="text" placeholder="Short media caption" />
+          </div>
+          <div class="admin-field admin-field--full">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;"><input type="checkbox" id="gallery-publish-now" /> Publish immediately on public Gallery page</label>
           </div>
           <div class="admin-field admin-field--full">
             <div class="admin-preview-box">
               <img class="admin-preview-thumb" id="gallery-photo-preview" alt="Selected local gallery image preview" hidden />
-              <span class="field-hint" id="gallery-photo-meta">Select a local JPEG, PNG, or WEBP image (max 5 MB) to preview it before backend upload.</span>
+              <span class="field-hint" id="gallery-photo-meta">Select a local JPEG, PNG, or WEBP image (max 5 MB) to preview before upload.</span>
             </div>
           </div>
           <div class="admin-actions-bar admin-field--full">
-            <button class="btn btn--primary btn--sm" type="submit">Validate &amp; Stage Upload</button>
-            <button class="btn btn--outline btn--sm" type="button" data-admin-pending="Publish / Unpublish Selected Media">Publish / Unpublish</button>
-            <button class="btn btn--danger-outline btn--sm" type="button" data-admin-pending="Delete Selected Media">Delete Selected</button>
+            <button class="btn btn--primary btn--sm" type="submit">Upload &amp; Save Media</button>
           </div>
         </form>
       </section>
@@ -76,11 +81,25 @@
       <section class="admin-card">
         <div class="admin-card-head">
           <h2 class="admin-card-title">Published &amp; Draft Gallery Items</h2>
-          <span class="admin-pill admin-pill--neutral">0 items</span>
+          <span class="admin-pill admin-pill--neutral" id="gallery-count-pill">0 items</span>
         </div>
-        <div class="admin-empty">
+        <div class="admin-table-wrap" id="gallery-table-wrap" hidden>
+          <table class="admin-table" aria-label="Gallery media records">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Type &amp; Category</th>
+                <th scope="col">Album</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="gallery-tbody"></tbody>
+          </table>
+        </div>
+        <div class="admin-empty" id="gallery-empty">
           <h3 class="admin-empty-title">No gallery media uploaded yet</h3>
-          <p class="admin-empty-copy">Authorized festival photos, videos, and albums will appear here with bulk selection, ordering, and publish/unpublish controls after Supabase Storage integration.</p>
+          <p class="admin-empty-copy">Authorized festival photos, videos, and albums will appear here with publish/unpublish and delete controls.</p>
         </div>
       </section>
     </main>

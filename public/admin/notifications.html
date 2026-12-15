@@ -24,7 +24,7 @@
           </div>
           <a class="btn btn--outline btn--sm" href="email.html">Email Management →</a>
         </div>
-        <form class="admin-form-grid" data-admin-form-pending="Student Notification Dispatch" novalidate>
+        <form id="admin-notification-form" class="admin-form-grid" novalidate>
           <div class="admin-field">
             <label for="notif-target">Recipient Targeting</label>
             <select class="admin-select" id="notif-target">
@@ -34,6 +34,10 @@
               <option value="me">ME Department</option>
               <option value="programme">Specific Programme Participants</option>
             </select>
+          </div>
+          <div class="admin-field" id="notif-programme-wrap" hidden>
+            <label for="notif-programme">Target Programme</label>
+            <select class="admin-select" id="notif-programme"><option value="">Select programme...</option></select>
           </div>
           <div class="admin-field">
             <label for="notif-cat">Notification Category</label>
@@ -47,23 +51,37 @@
           </div>
           <div class="admin-field admin-field--full">
             <label for="notif-title">Notification Title</label>
-            <input class="admin-input" id="notif-title" type="text" placeholder="Enter concise notification headline" />
+            <input class="admin-input" id="notif-title" type="text" placeholder="Enter concise notification headline" required />
           </div>
           <div class="admin-field admin-field--full">
             <label for="notif-body">Message</label>
-            <textarea class="admin-textarea" id="notif-body" placeholder="Notification message..."></textarea>
+            <textarea class="admin-textarea" id="notif-body" placeholder="Notification message..." required></textarea>
           </div>
           <div class="admin-actions-bar admin-field--full">
-            <button class="btn btn--primary btn--sm" type="submit">Queue Notification</button>
+            <button class="btn btn--primary btn--sm" type="submit">Dispatch Notification</button>
           </div>
         </form>
       </section>
 
       <section class="admin-card">
-        <div class="admin-card-head"><h2 class="admin-card-title">Notification Dispatch History</h2><span class="admin-pill admin-pill--neutral">0 sent</span></div>
-        <div class="admin-empty">
+        <div class="admin-card-head"><h2 class="admin-card-title">Notification Dispatch History</h2><span class="admin-pill admin-pill--neutral" id="notif-count-pill">0 logged</span></div>
+        <div class="admin-table-wrap" id="notif-table-wrap" hidden>
+          <table class="admin-table" aria-label="Dispatched student notifications">
+            <thead>
+              <tr>
+                <th scope="col">Timestamp (IST)</th>
+                <th scope="col">Recipient</th>
+                <th scope="col">Category</th>
+                <th scope="col">Headline</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="notif-tbody"></tbody>
+          </table>
+        </div>
+        <div class="admin-empty" id="notif-empty">
           <h3 class="admin-empty-title">No dispatched student notifications</h3>
-          <p class="admin-empty-copy">Real notification delivery logs will appear here once Supabase backend communication tables are connected.</p>
+          <p class="admin-empty-copy">Real in-app notification delivery logs appear here once dispatched or triggered by results/certificates.</p>
         </div>
       </section>
     </main>

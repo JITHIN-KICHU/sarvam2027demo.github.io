@@ -16,29 +16,29 @@
   </head>
   <body class="admin-page" data-admin-page="system-status" data-admin-title="System Status" data-disable-assistant="true">
     <main id="admin-main" class="admin-main">
-      <!-- Honest Service Monitors (Zero fictional healthy indicators; zero exposed credentials) -->
+      <!-- Honest Live Service Monitors (Zero fictional healthy indicators; zero exposed credentials) -->
       <section class="admin-kpi-grid" aria-label="Backend service connectivity status">
-        <article class="admin-kpi"><span class="admin-kpi-label">Supabase Connectivity</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Pending backend integration</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Database Usage</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">PostgreSQL metrics pending</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Storage Usage</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">Gallery &amp; private certificate buckets</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Realtime Connectivity</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Live Score channel pending</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Email Queue</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">0 pending jobs</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Brevo Quota</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Daily quota metrics pending</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Gemini Assistant Service</span><span class="admin-pill admin-pill--warning">Not Connected</span><span class="admin-kpi-note">Server-side public FAQ proxy pending</span></article>
-        <article class="admin-kpi"><span class="admin-kpi-label">Last Authorized Backup</span><span class="admin-pill admin-pill--neutral">Unavailable</span><span class="admin-kpi-note">No backend snapshot yet</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Supabase Connectivity</span><span class="admin-pill admin-pill--neutral" id="sys-supabase-pill">Checking...</span><span class="admin-kpi-note" id="sys-supabase-note">Verifying Edge Function &amp; DB</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Database Schema</span><span class="admin-pill admin-pill--neutral" id="sys-db-pill">Checking...</span><span class="admin-kpi-note" id="sys-db-note">PostgreSQL RLS status</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Private Storage</span><span class="admin-pill admin-pill--neutral" id="sys-storage-pill">Checking...</span><span class="admin-kpi-note" id="sys-storage-note">Gallery &amp; private certificate buckets</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Realtime Scores</span><span class="admin-pill admin-pill--neutral" id="sys-realtime-pill">Checking...</span><span class="admin-kpi-note" id="sys-realtime-note">Live Score broadcast</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Email Queue</span><span class="admin-pill admin-pill--neutral" id="sys-queue-pill">0 queued</span><span class="admin-kpi-note">Pending transactional jobs</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Brevo Service</span><span class="admin-pill admin-pill--neutral" id="sys-brevo-pill">Checking...</span><span class="admin-kpi-note">Server-side email configuration</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Gemini AI Service</span><span class="admin-pill admin-pill--neutral" id="sys-gemini-pill">Checking...</span><span class="admin-kpi-note" id="sys-gemini-note">Server-side public FAQ proxy</span></article>
+        <article class="admin-kpi"><span class="admin-kpi-label">Database Backups</span><span class="admin-pill admin-pill--neutral">Supabase Managed</span><span class="admin-kpi-note">Manage via Supabase Dashboard</span></article>
       </section>
 
       <section class="admin-card">
         <div class="admin-card-head">
           <div>
-            <h2 class="admin-card-title">Recent System Errors</h2>
+            <h2 class="admin-card-title">Recent Rejected / Failed Audit Operations</h2>
             <p class="admin-card-sub">Secret keys, database URLs, and credentials are never exposed through the monitoring interface.</p>
           </div>
-          <span class="admin-pill admin-pill--neutral">No telemetry connected</span>
+          <span class="admin-pill admin-pill--neutral" id="sys-errors-pill">0 logged</span>
         </div>
-        <div class="admin-empty">
-          <h3 class="admin-empty-title">Live system telemetry unavailable</h3>
-          <p class="admin-empty-copy">Real service diagnostics will populate once Supabase, Brevo, and Gemini server-side functions are connected.</p>
+        <div class="admin-empty" id="sys-errors-empty">
+          <h3 class="admin-empty-title">No failed administrative operations logged</h3>
+          <p class="admin-empty-copy">Rejected or failed operations recorded in audit_logs will appear here once Edge Functions are deployed.</p>
         </div>
       </section>
     </main>

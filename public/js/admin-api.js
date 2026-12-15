@@ -92,6 +92,11 @@ export async function callAdminEmail(action, payload = {}) {
   return callSignedAdminFunction('admin-email', action, payload);
 }
 
+/** Calls the MFA-protected `admin-content` Edge Function (Announcements, Gallery, Notifications, Settings, Status). */
+export async function callAdminContent(action, payload = {}) {
+  return callSignedAdminFunction('admin-content', action, payload);
+}
+
 async function callSignedAdminFunction(fnName, action, payload = {}) {
   if (!isSupabaseConfigured()) {
     return {

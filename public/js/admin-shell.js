@@ -382,21 +382,22 @@ export function initAdminShell({ activeId, pageTitle }) {
   document.body.prepend(skipLink, narrowGuard, app);
 
   // Enforce authenticated active administrator + AAL2 MFA on all 16 admin dashboard routes
+  let ready = Promise.resolve(false);
   if (isSupabaseConfigured()) {
     app.style.visibility = 'hidden';
 
-    (async () => {
+    ready = (async () => {
       try {
         const client = await getSupabaseClient();
         if (!client) {
           window.location.replace('login.html?error=auth_required');
-          return;
+          return false;
         }
 
         const { data: userRes, error: userErr } = await client.auth.getUser();
         if (userErr || !userRes?.user) {
           window.location.replace('login.html?error=auth_required');
-          return;
+          return false;
         }
 
         const { data: adminProfile, error: profErr } = await client
@@ -414,21 +415,21 @@ export function initAdminShell({ activeId, pageTitle }) {
               ? 'login.html?error=schema_pending'
               : 'login.html?error=auth_required'
           );
-          return;
+          return false;
         }
 
         // Prevent unauthorized student or deactivated admin access
         if (!adminProfile) {
           await signOutCurrentSession();
           window.location.replace('login.html?error=unauthorized_admin');
-          return;
+          return false;
         }
 
         // Enforce Authentication Assurance Level 2 (TOTP MFA verified)
         const { data: aalData } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
         if (aalData?.currentLevel !== 'aal2') {
           window.location.replace('mfa.html');
-          return;
+          return false;
         }
 
         // Verified active administrator at AAL2!
@@ -454,8 +455,10 @@ export function initAdminShell({ activeId, pageTitle }) {
             window.location.replace('login.html');
           }
         });
+        return true;
       } catch {
         window.location.replace('login.html?error=auth_required');
+        return false;
       }
     })();
   } else {
@@ -498,5 +501,5 @@ export function initAdminShell({ activeId, pageTitle }) {
     });
   });
 
-  return { modal };
+  return { modal, ready };
 }

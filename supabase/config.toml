@@ -91,3 +91,8 @@ verify_jwt = false
 # Public read-only festival assistant endpoint (Gemini API); never exposes secrets or private student data;
 # enforces strict message size limits, prompt-injection boundaries, and server-side rate limiting.
 verify_jwt = false
+
+[functions.admin-content]
+# MFA-gated (`aal2`) administrative backend for Announcements, Gallery, Notifications Dispatch,
+# Festival/Operational Settings, and System Status Telemetry.
+verify_jwt = false

@@ -25,7 +25,13 @@ const TOTP_LENGTH = 6;
 async function initAdminMfaPage() {
   const fieldset = document.getElementById('admin-mfa-fieldset');
   const gateSlot = document.getElementById('admin-mfa-gate');
-  const qrBox = document.getElementById('admin-mfa-qr');
+  const subtitleEl = document.getElementById('admin-mfa-subtitle');
+  const enrollPanel = document.getElementById('admin-mfa-enroll-panel');
+  const qrSlot = document.getElementById('admin-mfa-qr-slot');
+  const secretCodeEl = document.getElementById('admin-mfa-secret-code');
+  const statusCard = document.getElementById('admin-mfa-status-card');
+  const statusTitle = document.getElementById('admin-mfa-status-title');
+  const statusCopy = document.getElementById('admin-mfa-status-copy');
   const form = document.getElementById('admin-mfa-form');
   const submitBtn = document.getElementById('admin-mfa-submit');
   const inputs = [
@@ -37,7 +43,57 @@ async function initAdminMfaPage() {
     document.getElementById('mfa-digit-6'),
   ].filter(Boolean);
 
+  function hideAllMfaStates() {
+    if (enrollPanel) enrollPanel.hidden = true;
+    if (statusCard) statusCard.hidden = true;
+    if (qrSlot) qrSlot.replaceChildren();
+    if (secretCodeEl) {
+      secretCodeEl.textContent = '';
+      secretCodeEl.hidden = true;
+    }
+  }
+
+  function showReturningAuthenticatorState(adminName) {
+    hideAllMfaStates();
+    if (subtitleEl) {
+      subtitleEl.textContent = 'Enter the 6-digit code from your registered authenticator app.';
+    }
+    if (statusTitle) {
+      statusTitle.textContent = `Authenticator Enrolled (${adminName})`;
+    }
+    if (statusCopy) {
+      statusCopy.textContent =
+        'Open your authenticator app and enter the current 6-digit SARVAM 2027 verification code below.';
+    }
+    if (statusCard) statusCard.hidden = false;
+  }
+
+  function showFirstTimeEnrollmentState(qrDataUri, manualSecret) {
+    hideAllMfaStates();
+    if (subtitleEl) {
+      subtitleEl.textContent = 'Scan the QR code below to register your authenticator app, then enter the 6-digit code.';
+    }
+    if (qrSlot) {
+      qrSlot.replaceChildren(
+        createEl('img', {
+          attrs: {
+            src: qrDataUri,
+            alt: 'Scan this TOTP QR code with Google Authenticator, Microsoft Authenticator, or Authy',
+            width: '168',
+            height: '168',
+          },
+        })
+      );
+    }
+    if (secretCodeEl && manualSecret) {
+      secretCodeEl.textContent = `Manual Setup Key: ${manualSecret}`;
+      secretCodeEl.hidden = false;
+    }
+    if (enrollPanel) enrollPanel.hidden = false;
+  }
+
   function lockMfaScreen(stateKey = 'session-required', customMessage = '') {
+    hideAllMfaStates();
     if (fieldset) fieldset.disabled = true;
     renderAuthAlert(gateSlot, stateKey, {
       ...(stateKey === 'session-required'
@@ -45,7 +101,7 @@ async function initAdminMfaPage() {
             title: 'Administrator MFA Session Required',
             message:
               customMessage ||
-              'Supabase TOTP enrollment and 6-digit verification require an active backend-verified administrator login stage. Direct URL access cannot verify MFA.',
+              'Sign in with an authorized faculty administrator account before completing TOTP verification.',
           }
         : customMessage
         ? { message: customMessage }
@@ -54,6 +110,7 @@ async function initAdminMfaPage() {
     });
   }
 
+  hideAllMfaStates();
   if (fieldset) fieldset.disabled = true;
   if (form) {
     form.addEventListener('submit', (e) => e.preventDefault());
@@ -117,17 +174,7 @@ async function initAdminMfaPage() {
     const verifiedTotp = (factorsData?.totp || []).find((f) => f.status === 'verified');
     if (verifiedTotp) {
       activeFactorId = verifiedTotp.id;
-      if (qrBox) {
-        qrBox.replaceChildren(
-          createEl('strong', {
-            text: `Authenticator Enrolled (${adminProfile.full_name})`,
-            attrs: { style: 'color:#651D34;font-size:0.95rem;' },
-          }),
-          createEl('span', {
-            text: 'Open your authenticator app and enter the current 6-digit SARVAM 2027 code below.',
-          })
-        );
-      }
+      showReturningAuthenticatorState(adminProfile.full_name);
     } else {
       // Remove stale unverified TOTP enrollments before creating a clean enrollment QR
       const unverified = (factorsData?.all || []).filter(
@@ -147,27 +194,7 @@ async function initAdminMfaPage() {
       }
 
       activeFactorId = enrollData.id;
-      if (qrBox) {
-        const qrImg = createEl('img', {
-          attrs: {
-            src: enrollData.totp.qr_code,
-            alt: 'Scan this TOTP QR code with Google Authenticator, Microsoft Authenticator, or Authy',
-            width: '172',
-            height: '172',
-            style: 'background:#FFFFFF;padding:8px;border-radius:12px;',
-          },
-        });
-        const manualSecret = createEl('code', {
-          text: `Setup Key: ${enrollData.totp.secret}`,
-          attrs: {
-            style: 'font-size:0.78rem;word-break:break-all;color:#651D34;background:#FCF8F5;padding:4px 8px;border-radius:6px;',
-          },
-        });
-        const caption = createEl('span', {
-          text: 'Scan with your authenticator app, then enter the 6-digit code to finish MFA setup.',
-        });
-        qrBox.replaceChildren(qrImg, manualSecret, caption);
-      }
+      showFirstTimeEnrollmentState(enrollData.totp.qr_code, enrollData.totp.secret);
     }
   } catch (err) {
     const norm = normalizeBackendError(err, 'Supabase TOTP MFA is not enabled on the project yet.');

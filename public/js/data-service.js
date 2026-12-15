@@ -277,7 +277,7 @@ async function queryPublicFestivalBundle() {
   if (!client) return null;
 
   try {
-    const [settingsRes, catsRes, progsRes, schedRes, statsRes, standingsRes] = await Promise.all([
+    const [settingsRes, catsRes, progsRes, schedRes, statsRes, standingsRes, annRes] = await Promise.all([
       client.from('v_public_festival_settings').select('*').limit(1).maybeSingle(),
       client
         .from('programme_categories')
@@ -289,6 +289,7 @@ async function queryPublicFestivalBundle() {
       client.from('v_public_schedules').select('*').order('starts_at', { ascending: true }),
       client.rpc('public_get_homepage_festival_stats'),
       client.from('v_public_department_standings').select('*'),
+      client.from('v_public_announcements').select('*').order('published_at', { ascending: false }).limit(4),
     ]);
 
     if (progsRes.error && catsRes.error && standingsRes.error) {
@@ -303,6 +304,7 @@ async function queryPublicFestivalBundle() {
       schedules: schedRes.data || [],
       stats: statsRes.data || null,
       standings: standingsRes.data || [],
+      announcements: annRes.data || [],
     };
   } catch {
     return null;
@@ -344,6 +346,12 @@ export async function fetchHomepageData() {
   }
 
   base.scoreboard = normalizeStandingsSnapshot(bundle.standings || []);
+  base.announcements = (bundle.announcements || []).map((a) => ({
+    id: a.id,
+    title: a.title,
+    summary: a.summary || a.body || '',
+    publishedAt: formatIstDateTime(a.published_at),
+  }));
   base.categories = normalizeCategoryRows(bundle.categories, bundle.programmes);
   base.stats.publishedEvents = sanitizeCount(
     bundle.stats?.publishedEvents ?? bundle.programmes.length
@@ -708,9 +716,9 @@ export async function fetchResultsPageData() {
   }
 }
 
-/** Gallery page data contract */
+/** Gallery page data contract (Connected to `v_public_gallery` + RLS `gallery-media` Storage) */
 export async function fetchGalleryPageData() {
-  return {
+  const base = {
     stats: {
       photos: 0,
       videos: 0,
@@ -719,6 +727,69 @@ export async function fetchGalleryPageData() {
     },
     items: [],
   };
+
+  if (!isSupabaseConfigured()) return base;
+  const client = await getSupabaseClient();
+  if (!client) return base;
+
+  try {
+    const { data, error } = await client
+      .from('v_public_gallery')
+      .select('*')
+      .order('display_order', { ascending: true })
+      .order('published_at', { ascending: false })
+      .limit(120);
+
+    if (error || !Array.isArray(data) || data.length === 0) return base;
+
+    const albumSet = new Set();
+    const progSet = new Set();
+    let photos = 0;
+    let videos = 0;
+
+    const items = await Promise.all(
+      data.map(async (row) => {
+        if (row.album_id) albumSet.add(row.album_id);
+        if (row.programme_id) progSet.add(row.programme_id);
+        let mediaUrl = row.external_video_url || null;
+        if (row.media_type === 'photo') {
+          photos += 1;
+          if (row.storage_object_path) {
+            try {
+              const { data: blob } = await client.storage.from('gallery-media').download(row.storage_object_path);
+              if (blob) mediaUrl = URL.createObjectURL(blob);
+            } catch {
+              mediaUrl = null;
+            }
+          }
+        } else {
+          videos += 1;
+        }
+        return {
+          id: row.id,
+          type: row.media_type,
+          title: row.title,
+          caption: row.caption || '',
+          category: row.category_slug || 'other',
+          albumTitle: row.album_title || null,
+          url: mediaUrl,
+          publishedAt: formatIstDateTime(row.published_at),
+        };
+      })
+    );
+
+    return {
+      stats: {
+        photos,
+        videos,
+        albums: albumSet.size,
+        eventsCovered: progSet.size,
+      },
+      items,
+    };
+  } catch {
+    return base;
+  }
 }
 
 /** About page data contract */
@@ -824,12 +895,41 @@ export async function fetchSchedulePageData() {
   }
 }
 
-/** Announcements page data contract */
+/** Announcements page data contract (Connected to `v_public_announcements`) */
 export async function fetchAnnouncementsPageData() {
-  return {
+  const base = {
     categories: ['All', 'General', 'Registration', 'Schedule', 'Results'],
     announcements: [],
   };
+
+  if (!isSupabaseConfigured()) return base;
+  const client = await getSupabaseClient();
+  if (!client) return base;
+
+  try {
+    const { data, error } = await client
+      .from('v_public_announcements')
+      .select('*')
+      .order('published_at', { ascending: false })
+      .limit(100);
+
+    if (error || !Array.isArray(data)) return base;
+
+    return {
+      ...base,
+      announcements: data.map((a) => ({
+        id: a.id,
+        title: a.title,
+        summary: a.summary || '',
+        body: a.body || a.summary || '',
+        category: a.category ? a.category.charAt(0).toUpperCase() + a.category.slice(1) : 'General',
+        priority: a.priority || 'normal',
+        publishedAt: formatIstDateTime(a.published_at),
+      })),
+    };
+  } catch {
+    return base;
+  }
 }
 
 /**

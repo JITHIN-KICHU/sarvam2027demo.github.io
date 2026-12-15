@@ -10,8 +10,16 @@
  * Preserves Phase 13–14 forms (Certificates, Gallery, Email) without fake writes.
  */
 
-import { callAdminFestival, callAdminResults, callAdminStudents, downloadTextFile } from '../admin-api.js';
+import { callAdminCertificates, callAdminFestival, callAdminResults, callAdminStudents, downloadTextFile } from '../admin-api.js';
 import { initCertificatesModule } from './admin-certificates.js';
+import {
+  initAnnouncementsAdminModule,
+  initGalleryAdminModule,
+  initNotificationsAdminModule,
+  initSettingsAdminModule,
+  initSystemStatusAdminModule,
+  triggerNotificationsCsvExport,
+} from './admin-content.js';
 import { initAdminEmailModule } from './admin-email.js';
 import { downloadBlankStudentCsvTemplate } from '../admin-csv.js';
 import { initAdminShell } from '../admin-shell.js';
@@ -2595,6 +2603,21 @@ function initImportExportCenter(modal) {
       if (action) triggerResultsCsvExport(modal, action, expBtn);
     });
   });
+
+  const certExpBtn = document.getElementById('btn-export-certificates');
+  certExpBtn?.addEventListener('click', async () => {
+    certExpBtn.disabled = true;
+    const r = await callAdminCertificates('export-certificate-register', {});
+    certExpBtn.disabled = false;
+    if (!r.ok) {
+      modal.open({ eyebrowText: 'Export Failed', titleText: 'Certificate Export Unavailable', content: r.message }, certExpBtn);
+      return;
+    }
+    downloadTextFile(r.data.filename, r.data.csvContent);
+  });
+
+  const notifExpBtn = document.getElementById('btn-export-notifications');
+  notifExpBtn?.addEventListener('click', () => triggerNotificationsCsvExport(modal, notifExpBtn));
 }
 
 function initAdminModulePage() {
@@ -2609,11 +2632,14 @@ function initAdminModulePage() {
   if (pageId === 'schedule') initScheduleModule(modal);
   if (pageId === 'attendance') initAttendanceModule(modal);
   if (pageId === 'results') initResultsModule(modal);
-  if (pageId === 'gallery') initGalleryModule(modal);
+  if (pageId === 'gallery') initGalleryAdminModule(modal);
+  if (pageId === 'announcements') initAnnouncementsAdminModule(modal);
+  if (pageId === 'notifications') initNotificationsAdminModule(modal);
+  if (pageId === 'settings') initSettingsAdminModule(modal);
+  if (pageId === 'system-status') initSystemStatusAdminModule();
   if (pageId === 'email') initAdminEmailModule(modal);
   if (pageId === 'audit-logs') initAuditLogsModule();
   if (pageId === 'import-export') initImportExportCenter(modal);
-
   if (pageId === 'certificates') initCertificatesModule(modal);
 }
 
