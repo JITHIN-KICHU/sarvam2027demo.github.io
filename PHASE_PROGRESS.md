@@ -22,8 +22,8 @@
 
 ## Database & Edge Function Status
 - **Remote Database (`dbdcctzjxbsbkjpxvkly.supabase.co`):** All **17 / 17 migrations applied live** (`31` RLS-forced tables, `7` public-safe views, `4` storage buckets, `3` departments `CHE`/`EE`/`ME`, `disable_signup = true`).
-- **Remote Edge Functions Deployed (2 / 8):** `admin-students` (`ACTIVE`), `auth-service` (`ACTIVE`).
-- **Remaining Local Edge Functions Ready to Deploy When Approved (6 / 8):** `admin-festival`, `admin-results`, `admin-certificates`, `admin-email`, `admin-content`, `ai-assistant`.
+- **Remote Edge Functions Deployed (3 / 8):** `admin-students` (`ACTIVE`), `auth-service` (`ACTIVE`), `ai-assistant` (`ACTIVE` — live Gemini `gemini-flash-lite-latest` verified in English, Malayalam, CORS, and sensitive-input guard).
+- **Remaining Local Edge Functions Ready to Deploy When Approved (5 / 8):** `admin-festival`, `admin-results`, `admin-certificates`, `admin-email`, `admin-content`.
 
 ## Live Phase 4 End-to-End Verification Summary (`9 / 9 PASS`)
 - CORS preflight (`OPTIONS 204`) & unauthenticated guard (`401`): **PASS**
