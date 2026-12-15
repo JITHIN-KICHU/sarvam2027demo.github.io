@@ -566,6 +566,18 @@ function initProgrammesModule(modal) {
     await loadProgrammesAndCategories();
   }
 
+  function openNewProgrammeForm() {
+    resetProgrammeForm();
+    activateTab('programmes', 'tab-prog-create');
+    document.getElementById('prog-name')?.focus();
+  }
+
+  document.getElementById('btn-prog-new-toolbar')?.addEventListener('click', openNewProgrammeForm);
+  document.getElementById('btn-prog-new-empty')?.addEventListener('click', openNewProgrammeForm);
+  if (window.location.hash === '#add-programme') {
+    openNewProgrammeForm();
+  }
+
   document.getElementById('btn-prog-open-reg')?.addEventListener('click', (e) => runBulkProgrammeState('open-registration', e.currentTarget));
   document.getElementById('btn-prog-close-reg')?.addEventListener('click', (e) => runBulkProgrammeState('close-registration', e.currentTarget));
   document.getElementById('btn-prog-publish')?.addEventListener('click', (e) => runBulkProgrammeState('publish', e.currentTarget));
