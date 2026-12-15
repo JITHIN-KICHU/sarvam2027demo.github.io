@@ -19,8 +19,8 @@
 - `verify_phases_13_15_browser.mjs` (Headless Chrome): **PASS (8/8)** desktop & mobile checks (`0` JS errors, `0` horizontal overflow, AI visibility & privacy guard verified).
 
 ## Database & Edge Function Status
-- **Local Migrations:** 16 SQL files complete. **Remote Applied:** 0 (manual Supabase SQL/CLI execution required).
-- **Local Edge Functions:** 7 functions complete (`auth-service`, `admin-students`, `admin-festival`, `admin-results`, `admin-certificates`, `admin-email`, `ai-assistant`). **Remote Deployed:** 0 (manual Supabase CLI deploy required).
+- **Local Migrations:** 16 SQL files complete. **Remote Applied:** **16 / 16 APPLIED LIVE** on `dbdcctzjxbsbkjpxvkly.supabase.co` (`31` RLS-forced tables, `7` public views, `4` storage buckets, `3` departments `CHE`/`EE`/`ME`, `1` active `chief_coordinator`).
+- **Local Edge Functions:** 7 functions complete (`auth-service`, `admin-students`, `admin-festival`, `admin-results`, `admin-certificates`, `admin-email`, `ai-assistant`). **Remote Deployed:** 0 (deploy via `npx supabase functions deploy <name> --no-verify-jwt` + configure Supabase Function Secrets).
 
 ## Exact Next Implementation Step
-- Apply migrations `01`–`16`, configure verified Brevo v3 API key + production sender domain + Function secrets, deploy all 7 Edge Functions, upload the official certificate template PDF/PNG/JPEG, and await explicit approval before starting **Phase 16** (Final PWA, Load Testing & Production Release).
+- Deploy all 7 Edge Functions to Supabase, configure Function Secrets + verified Brevo v3 key/sender domain, disable public email signup in Supabase Auth, upload the official certificate template PDF/PNG/JPEG, and await explicit approval before starting **Phase 16** (Final PWA, Load Testing & Production Release).

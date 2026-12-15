@@ -48,7 +48,7 @@ BEGIN
     (v_stu_unact_auth, 'p12.unact@synthetic.invalid', 'authenticated', 'authenticated');
 
   INSERT INTO public.administrator_profiles (auth_user_id, full_name, email, admin_role, account_status)
-  VALUES (v_admin_auth, 'Phase 12 Verifier', 'p12.admin@synthetic.invalid', 'festival_admin', 'active')
+  VALUES (v_admin_auth, 'Phase 12 Verifier', 'p12.admin@synthetic.invalid', 'faculty_admin', 'active')
   RETURNING id INTO v_admin_id;
 
   INSERT INTO public.student_profiles (auth_user_id, prn, full_name, department_code, semester, registered_email, account_status, activation_status, activated_at)

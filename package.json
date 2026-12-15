@@ -1,5 +1,33 @@
 {
   "devDependencies": {
     "vite": "^8.4.3"
-  }
+  },
+  "name": "sarvam-college-webpage",
+  "version": "1.0.0",
+  "description": "**Government Polytechnic College, Ezhukone**",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "dependencies": {
+    "detect-libc": "^2.1.2",
+    "fdir": "^6.5.0",
+    "lightningcss": "^1.33.0",
+    "lightningcss-win32-x64-msvc": "^1.33.0",
+    "nanoid": "^3.3.20",
+    "napi-windows-process-start-time": "^0.1.0",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.7",
+    "postcss": "^8.5.35",
+    "rolldown": "^1.4.0",
+    "source-map-js": "^1.3.0",
+    "tinyglobby": "^0.2.17"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
 }
